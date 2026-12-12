@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>feedrank.security — Sat Dec 12 2026 · 09:38 UTC</title>
+<link rel="alternate" type="application/atom+xml" title="feedrank.security" href="feedrank.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f6f1e7; --bg-2:#ede5d3; --ink:#1a2540; --ink-2:#3a4566;
+  --rule:#cdbfa3; --accent:#b8331f; --accent-2:#c87633; --good:#4a6b3a;
+  --dim:#7a6c54; --hi:#fbe9b7;
+  --ft-text:'Inter',system-ui,-apple-system,sans-serif;
+  --ft-title:'Fraunces','Iowan Old Style',Georgia,serif;
+  --ft-read:'Source Serif 4','Iowan Old Style',Georgia,serif;
+  --ft-mono:'Recursive',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--ft-text);
+  font-weight:400;line-height:1.55;font-size:15.5px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  background-image:repeating-linear-gradient(0deg,transparent 0 28px,rgba(26,37,64,0.03) 28px 29px);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+h1{font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 700;font-size:38px;letter-spacing:-0.02em;margin:0 0 4px;line-height:1.1}
+h1 .amp{color:var(--accent);font-variation-settings:"MONO" 0,"CASL" 1,"CRSV" 1;font-size:42px}
+.tag{color:var(--dim);font-size:13px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:10px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1}
+.meta b{color:var(--ink);font-weight:600}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 22px;border-bottom:1px dashed var(--rule);margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:9px 12px;border:1px solid var(--ink);background:var(--bg-2);color:var(--ink);font-family:var(--ft-mono);font-size:14px;font-variation-settings:"MONO" 1}
+.search:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.chip{padding:6px 11px;border:1px solid var(--ink-2);background:transparent;color:var(--ink-2);cursor:pointer;font-family:var(--ft-mono);font-size:12px;font-variation-settings:"MONO" 1}
+.chip:hover{background:var(--bg-2)}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sort-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 0 22px;border-bottom:1px dashed var(--rule);margin-bottom:22px}
+.sort-label{color:var(--dim);font-family:var(--ft-mono);font-size:11.5px;font-variation-settings:"MONO" 1;letter-spacing:0.05em;text-transform:uppercase;margin-right:4px}
+.sort{padding:5px 10px;border:1px solid transparent;background:transparent;color:var(--ink-2);cursor:pointer;font-family:var(--ft-mono);font-size:12px;font-variation-settings:"MONO" 1;display:inline-flex;align-items:center;gap:4px}
+.sort:hover{color:var(--ink);background:var(--bg-2)}
+.sort.active{color:var(--ink);font-variation-settings:"MONO" 1,"wght" 600;border-color:var(--rule);background:var(--bg-2)}
+.sort .arrow{display:inline-block;min-width:8px;color:var(--accent);font-size:11px;font-variation-settings:"wght" 700}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.body{min-width:0;overflow-wrap:anywhere}
+.item.hidden{display:none}
+.rank{font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 500;font-size:22px;color:var(--ink-2);text-align:right;padding-top:2px;font-feature-settings:"tnum"}
+.rank-1,.rank-2,.rank-3{color:var(--accent);font-variation-settings:"MONO" 1,"wght" 700}
+.body h2{margin:0 0 8px;font-family:var(--ft-title);font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.012em;font-variation-settings:"opsz" 24,"SOFT" 30}
+.body h2 a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.body h2 a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.summary{color:var(--ink-2);font-family:var(--ft-read);font-size:15px;line-height:1.55;margin:6px 0 10px}
+.kws{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.kw{font-size:11px;padding:2px 7px;background:var(--hi);color:var(--ink);font-family:var(--ft-mono);font-variation-settings:"MONO" 1;border:1px solid var(--rule)}
+.sev{display:inline-block;font-size:10px;padding:2px 7px;margin-right:6px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 600;letter-spacing:0.05em;text-transform:uppercase;border:1px solid}
+.sev-critical{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.sev-high{background:var(--accent-2);color:var(--bg);border-color:var(--accent-2)}
+.sev-medium{background:var(--bg-2);color:var(--ink);border-color:var(--ink-2)}
+.sev-low{background:var(--bg-2);color:var(--dim);border-color:var(--rule)}
+.cve{font-size:10px;padding:2px 6px;margin-right:4px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1;color:var(--ink-2);border:1px dashed var(--rule);background:transparent}
+.corrob{display:inline-block;font-size:10px;padding:2px 7px;margin-right:6px;background:var(--ink);color:var(--bg);font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 600}
+.also{margin-top:8px;padding-top:6px;border-top:1px dotted var(--rule);font-size:12px;color:var(--dim);font-family:var(--ft-mono);font-variation-settings:"MONO" 1}
+.also-link{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--rule);margin:0 2px}
+.also-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.also-link.cat-advisory{color:var(--accent)}
+.also-link.cat-research{color:var(--ink-2)}
+.also-link.cat-aggregator{color:var(--accent-2)}
+.also-link.cat-government{color:var(--good)}
+.right{text-align:right;font-size:11.5px;color:var(--dim);font-family:var(--ft-mono);font-variation-settings:"MONO" 1;min-width:150px;display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.right .src{color:var(--ink);font-weight:500}
+.right .src.cat-advisory{color:var(--accent)}
+.right .src.cat-research{color:var(--ink-2)}
+.right .src.cat-aggregator{color:var(--accent-2)}
+.right .src.cat-government{color:var(--good)}
+.empty{padding:60px 20px;text-align:center;color:var(--dim);font-family:var(--ft-mono)}
+.items.collapsed .item[data-overflow="true"]{display:none}
+.show-more{display:none;margin:24px auto 0;padding:10px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--ft-mono);font-size:13px;font-variation-settings:"MONO" 1;cursor:pointer;letter-spacing:0.02em}
+.show-more:hover{background:var(--ink);color:var(--bg)}
+.show-more-count{color:var(--dim);margin-left:6px}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);color:var(--dim);font-size:12px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:24px 18px 60px;max-width:100%}
+  .item{grid-template-columns:32px minmax(0,1fr);gap:14px;padding:16px 0}
+  .right{grid-column:2;text-align:left;min-width:0;font-size:11.5px}
+  h1{font-size:30px}
+  .body h2{font-size:17.5px;letter-spacing:-0.01em}
+  .summary{font-size:14.5px}
+  .also{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>feedrank<span class="amp">.</span>security</h1>
+<div class="tag">supply chain &amp; infra security</div>
+<div class="meta">
+<span><b>30</b> sources</span>
+<span><b>5</b>d window</span>
+<span>generated <b>Sat Dec 12 2026 · 09:38 UTC</b></span>
+</div>
+</header>
+<div class="controls">
+<input class="search" id="search" placeholder="filter…  (regex: /pattern/)">
+<button class="chip active" data-cat="all">all</button>
+<button class="chip" data-cat="advisory">advisory</button>
+<button class="chip" data-cat="research">research</button>
+<button class="chip" data-cat="aggregator">aggregator</button>
+<button class="chip" data-cat="government">gov</button>
+<button class="chip" data-cat="build">build</button>
+<span style="width:1px;background:var(--rule);margin:0 6px"></span>
+<button class="chip" data-sev="critical">critical only</button>
+<button class="chip" data-sev="high">high+</button>
+</div>
+<div class="sort-row">
+<span class="sort-label">sort:</span>
+<button class="sort active" data-sort="trending">trending <span class="arrow">↓</span></button>
+<button class="sort" data-sort="date">date <span class="arrow"></span></button>
+<button class="sort" data-sort="sevrank">severity <span class="arrow"></span></button>
+<button class="sort" data-sort="corrob">reports <span class="arrow"></span></button>
+</div>
+<div class="items collapsed" id="items"><div class="item" data-cat="advisory" data-sev="high" data-overflow="false" data-score="0.6808" data-date="1797035001" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="snipe-it: fmcs tenant isolation bypass for company-less users — regression of ghsa-jqgw-vpjc-86fc via company::iscurrentuserhasaccess() affected: snipe/snipe-it. ### summary an authorization regression introduced in v8.7.0 allows any active user with **no company membership** (empty `company_user` pivot) to pass the canonical fmcs instance-authorization gate `company::iscurrentuserhasaccess()` for targets belonging to **any other company**, while identically-permissioned company-scoped users are correctly denied. this functionally resurrects ghsa-jqgw-vpjc-86fc (cross-company checkout-acceptance delete + reminder emails), because that fix delegates its decision to exactly this gate. exploitable on default settings (fmcs on, `null_company_is_floater` = v8 ghsa — composer cve-2026-130175 high ">
+<div class="rank rank-1">01</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-8hq6-r8cw-gqwh" target="_blank" rel="noopener">Snipe-IT: FMCS tenant isolation bypass for company-less users — regression of GHSA-jqgw-vpjc-86fc via Company::isCurrentUserHasAccess()</a></h2>
+<div class="summary">Affected: snipe/snipe-it. ### Summary An authorization regression introduced in v8.7.0 allows any active user with **no company membership** (empty `company_user` pivot) to pass the canonical FMCS instance-authorization gate `Company::isCurrentUserHasAccess()` for targets belongi…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="cve">CVE-2026-130175</span><span class="kw">v8</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — composer</span>
+<span>Dec 12</span>
+<span>score 0.681</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="false" data-score="0.2735" data-date="1797036034" data-sevrank="3" data-cvss="0.0" data-corrob="1" data-text="convex: dns rebinding can execute code on a developer’s computer in anonymous mode affected: convex. ## summary **fix: update to `convex@1.48.0` or later and restart `npx convex dev`.** in `convex` 1.41.0 to 1.47.0, the local dashboard that `npx convex dev` serves in anonymous mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) was vulnerable to dns rebinding. a malicious website could read the deployment&#x27;s admin key from the dashboard server, then deploy code to the local deployment and run it on the developer&#x27;s computer. convex cloud deployments, self-hosted deployments and local deployments of logged-in users are not affected. **we strongly recommend updating to `conve dns ghsa — npm  high ">
+<div class="rank rank-2">02</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-qw8j-4xj7-6f28" target="_blank" rel="noopener">convex: DNS rebinding can execute code on a developer’s computer in anonymous mode</a></h2>
+<div class="summary">Affected: convex. ## Summary **Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.** In `convex` 1.41.0 to 1.47.0, the local dashboard that `npx convex dev` serves in anonymous mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) was vulnerable …</div>
+<div class="kws"><span class="sev sev-high">high</span><span class="kw">dns</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 12</span>
+<span>score 0.274</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="critical" data-overflow="false" data-score="2.0595" data-date="1797005618" data-sevrank="4" data-cvss="9.5" data-corrob="22" data-text="preventing active nemesiis (cve-2026-142748) exploitation with the wiz runtime sensor stop active nemesiis exploitation attempts in real time and keep your iis workloads online while your team patches and reboots. cve- wiz research cve-2026-0342 cve-2026-105519 cve-2026-131530 cve-2026-136858 cve-2026-142748 cve-2026-144435 cve-2026-145705 cve-2026-147577 cve-2026-23871 cve-2026-52910 critical wiz research cisa kev cisa kev cisa kev cisa kev cisa kev cisa kev cisa kev datadog security labs cisa advisories cisa advisories cisa advisories the hacker news the hacker news the hacker news the hacker news the hacker news the hacker news the hacker news the hacker news the hacker news">
+<div class="rank rank-3">03</div>
+<div class="body">
+<h2><a href="https://www.wiz.io/blog/blocking-active-nemesiis-exploitation-with-the-wiz-sensor" target="_blank" rel="noopener">Preventing Active NemesIIS (CVE-2026-142748) Exploitation with the Wiz Runtime Sensor</a></h2>
+<div class="summary">Stop active NemesIIS exploitation attempts in real time and keep your IIS workloads online while your team patches and reboots.</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×22 reports</span><span class="cve">CVE-2026-0342</span><span class="cve">CVE-2026-105519</span><span class="cve">CVE-2026-131530</span><span class="kw">cve-</span></div>
+<div class="also">also: <a href="https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability" target="_blank" rel="noopener" class="also-link cat-research">Wiz Research</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a></div>
+</div>
+<div class="right">
+<span class="src cat-research">Wiz Research</span>
+<span>Dec 11</span>
+<span>score 2.059</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="false" data-score="1.8294" data-date="1797007297" data-sevrank="4" data-cvss="9.5" data-corrob="2" data-text="cisa adds one known exploited vulnerability to catalog cisa has added one new vulnerability to its&amp;nbsp; known exploited vulnerabilities (kev) catalog , based on evidence of active exploitation. cve-2026-140097 &amp;nbsp;vite improper encoding or escaping of output vulnerability this type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. binding operational directive (bod) 26-04: prioritizing security updates based on risk establishes vulnerability management requirements for federal civilian executive branch (fceb) agencies. bod 26-04 reinforces the importance of the kev cat kev cve- cisa advisories cve-2026-140097 critical the hacker news">
+<div class="rank ">04</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener">CISA Adds One Known Exploited Vulnerability to Catalog</a></h2>
+<div class="summary">CISA has added one new vulnerability to its&amp;nbsp; Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-140097 &amp;nbsp;Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for …</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-140097</span><span class="kw">kev</span><span class="kw">cve-</span></div>
+<div class="also">also: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener" class="also-link cat-aggregator">The Hacker News</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 11</span>
+<span>score 1.829</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="false" data-score="1.2584" data-date="1797027980" data-sevrank="4" data-cvss="8.8" data-corrob="5" data-text="circleci mcp server: remote transport serves to unauthenticated non-browser clients when request auth is disabled (host/origin bypass) affected: @circleci/mcp-server-circleci. ### summary @circleci/mcp-server-circleci&#x27;s remote (streamable http/sse) transport supports a shared-token deployment mode (require_request_token=false) where the org&#x27;s circleci personal api token lives on the server and callers don&#x27;t present a credential. this mode is only safe if the port is reachable only from a trusted network — but nothing enforced that. the transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a host/origin check introduced in 0.17.0 to mitigate browser-based dns rebinding, validates headers that a non-browser client fully controls. sending circleci token credential dns ghsa — npm cve-2026-95854 cve-2026-95855 cve-2026-95856 cve-2026-95857 cve-2026-95858 critical ghsa — npm ghsa — npm ghsa — npm ghsa — npm">
+<div class="rank ">05</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4" target="_blank" rel="noopener">CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)</a></h2>
+<div class="summary">Affected: @circleci/mcp-server-circleci. ### Summary @circleci/mcp-server-circleci&#x27;s remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org&#x27;s CircleCI Personal API Token lives on the server and callers don&#x27;t pres…</div>
+<div class="kws"><span class="sev sev-critical">critical 8.8</span><span class="corrob">×5 reports</span><span class="cve">CVE-2026-95854</span><span class="cve">CVE-2026-95855</span><span class="cve">CVE-2026-95856</span><span class="kw">circleci</span><span class="kw">token</span><span class="kw">credential</span><span class="kw">dns</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-4pxc-9x5p-39fc" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-m9x7-h9px-p447" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-jwj7-74jh-p5c4" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-8xjg-jpfh-5257" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 1.258</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="false" data-score="0.9124" data-date="1796948737" data-sevrank="4" data-cvss="0.0" data-corrob="2" data-text="kargo: privilege escalation via generic resource creation api endpoints affected: github.com/akuity/kargo, github.com/akuity/kargo, github.com/akuity/kargo. ## summary ghsa-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in kargo&#x27;s project-scoped rbac api by adding a per-request check that verifies a requester already holds every permission they confer. that check lives in kargo&#x27;s dedicated role-management layer. it is **not** reached by kargo&#x27;s generic resource endpoints -- `post`/`put /v1beta1/resources` (backing `kargo create -f` and `kargo apply -f`) and their legacy grpc equivalents -- which create and update raw kubernetes rbac resources directly. the generic endpoints authorize only the coarse standard verb (`create`/`update` on the reso github kubernetes privilege escalation ghsa — go cve-2026-77623 cve-2026-77624 critical ghsa — go">
+<div class="rank ">06</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-xx8h-gw9m-m95p" target="_blank" rel="noopener">Kargo: Privilege escalation via Generic Resource Creation API Endpoints</a></h2>
+<div class="summary">Affected: github.com/akuity/kargo, github.com/akuity/kargo, github.com/akuity/kargo. ## Summary GHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo&#x27;s project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission they con…</div>
+<div class="kws"><span class="sev sev-critical">critical</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-77623</span><span class="cve">CVE-2026-77624</span><span class="kw">github</span><span class="kw">kubernetes</span><span class="kw">privilege escalation</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-f72x-6fm6-94rq" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.912</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.6239" data-date="1796981657" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="f5 warns of big-ip apm, ai security zero-days exploited in attacks f5 networks warned customers to patch vulnerabilities in big-ip apm, ai guardrails, and ai red team that have been exploited in zero-day attacks. [...] f5 zero-day bleepingcomputer  critical ">
+<div class="rank ">07</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/" target="_blank" rel="noopener">F5 warns of BIG-IP APM, AI security zero-days exploited in attacks</a></h2>
+<div class="summary">F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">f5</span><span class="kw">zero-day</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 11</span>
+<span>score 0.624</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.6225" data-date="1796972790" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="citrix patches six critical netscaler flaws that could allow rce and authentication bypass citrix has published security updates to address multiple security flaws in customer-managed netscaler adc, netscaler gateway, and netscaler console products. &quot;as part of our commitment to continuously improving product security, cloud software group has expanded its secure development lifecycle by integrating advanced, ai-assisted code analysis to proactively identify and remediate potential rce authentication bypass the hacker news  critical ">
+<div class="rank ">08</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" target="_blank" rel="noopener">Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass</a></h2>
+<div class="summary">Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. &quot;As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure devel…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">rce</span><span class="kw">authentication bypass</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 11</span>
+<span>score 0.623</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="false" data-score="0.4975" data-date="1796948861" data-sevrank="4" data-cvss="9.8" data-corrob="1" data-text="spiral framework: session id path traversal in spiral/session leading to arbitrary file write affected: spiral/framework, spiral/framework, spiral/session, spiral/session. ## impact the http session component takes the session id straight from the client-supplied `sid` cookie. the id validator `session::validid()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an engine error, so the allowlist accepted **every** string, including one containing path separators and `..` segments. the default file-based session handler (`filehandler`) then built the on-disk path by concatenating that attacker-controlled id onto the session directory with no containment (`getfil session ghsa — composer cve-2026-77402 critical ">
+<div class="rank ">09</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-c84m-p8px-4wpx" target="_blank" rel="noopener">Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write</a></h2>
+<div class="summary">Affected: spiral/framework, spiral/framework, spiral/session, spiral/session. ## Impact The HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()`…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.8</span><span class="cve">CVE-2026-77402</span><span class="kw">session</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — composer</span>
+<span>Dec 11</span>
+<span>score 0.497</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="false" data-score="0.4797" data-date="1796949256" data-sevrank="4" data-cvss="9.9" data-corrob="1" data-text="kubeflow model registry allows cross-tenant access through an overly broad istio authorization policy affected: github.com/kubeflow/hub. ## summary the kubeflow model registry core rest server performs no authentication or authorization of its own. it never reads the caller identity; the only authorization reference anywhere in the server is a cors allowlist. tenancy is meant to be enforced by deploying one model registry per profile namespace and by the istio authorizationpolicy shipped in options/istio. that policy contains a rule that allows any request carrying a non-empty authorization header as long as it does not also carry a kubeflow-userid header, with no constraint on the caller principal or source namespace, and the github istio ghsa — go cve-2026-63631 critical ">
+<div class="rank ">10</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-r7g8-78wq-m666" target="_blank" rel="noopener">Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy</a></h2>
+<div class="summary">Affected: github.com/kubeflow/hub. ## Summary The Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant to …</div>
+<div class="kws"><span class="sev sev-critical">critical 9.9</span><span class="cve">CVE-2026-63631</span><span class="kw">github</span><span class="kw">istio</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.480</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.4375" data-date="1796980777" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="sharepoint 0-day exploited 2 months pre-patch, netscaler hit with firmware-resistant bootkit a security flaw impacting microsoft sharepoint server was exploited as a zero-day by a suspected china-nexus cyber espionage cluster dubbed plume castle (formerly unc6851) two months before it was patched by microsoft. that&#x27;s according to new findings from google threat intelligence group (gtig) and mandiant, which attributed the group to multiple months-long intrusions targeting zero-day the hacker news  critical ">
+<div class="rank ">11</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" target="_blank" rel="noopener">SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit</a></h2>
+<div class="summary">A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That&#x27;s according to new findings from Google Threat Intellige…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">zero-day</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 11</span>
+<span>score 0.437</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.3690" data-date="1797011315" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="unpatched critical orjson python library flaws allow code execution multiple critical vulnerabilities in orjson, a popular python library for processing json data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...] python exploit bleepingcomputer  critical ">
+<div class="rank ">12</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/" target="_blank" rel="noopener">Unpatched critical orjson Python library flaws allow code execution</a></h2>
+<div class="summary">Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">python</span><span class="kw">exploit</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 11</span>
+<span>score 0.369</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="1.3177" data-date="1796949369" data-sevrank="3" data-cvss="7.7" data-corrob="2" data-text="braintrust: litellm instrumentation may record provider credentials in braintrust trace metadata affected: braintrust. ### impact an implementation bug in braintrust-maintained litellm instrumentation caused most keyword arguments passed directly to instrumented litellm calls to be included in braintrust span metadata. this could include provider credentials and cloud secrets such as: - `api_key` - authorization and api-key headers - azure authentication tokens - aws access keys, secret keys, and session tokens - google vertex ai credentials - other provider-specific credential arguments this was not the result of a supply chain attack or a compromise of the `braintrust` pypi package, build, publishing pro pypi supply chain aws azure session credential ghsa — pip cve-2026-85273 cve-2026-85276 high ghsa — npm">
+<div class="rank ">13</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-xwg7-7579-vg67" target="_blank" rel="noopener">Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata</a></h2>
+<div class="summary">Affected: braintrust. ### Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secret…</div>
+<div class="kws"><span class="sev sev-high">high 7.7</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-85273</span><span class="cve">CVE-2026-85276</span><span class="kw">pypi</span><span class="kw">supply chain</span><span class="kw">aws</span><span class="kw">azure</span><span class="kw">session</span><span class="kw">credential</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-h8xp-g5cq-35xw" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 11</span>
+<span>score 1.318</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="1.2810" data-date="1797011601" data-sevrank="3" data-cvss="8.1" data-corrob="1" data-text="frontmcp: transparent jwt issuer and audience validation bypass in `@frontmcp/auth` and `@frontmcp/sdk` affected: @frontmcp/auth, @frontmcp/sdk. ### summary `verifytransparenttoken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified jwt payload and appends it to the issuer allowlist passed to `jose`&#x27;s `jwtverify`. this makes the issuer check a tautology — a token&#x27;s own claimed issuer is always accepted — allowing any token signed by a configured jwks key to authenticate regardless of its actual issuer. additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. both flaws are remotely exploitab jwt session token ghsa — npm cve-2026-67532 high ">
+<div class="rank ">14</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-hvvp-67p3-j379" target="_blank" rel="noopener">FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`</a></h2>
+<div class="summary">Affected: @frontmcp/auth, @frontmcp/sdk. ### Summary `verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`&#x27;s `jwtVerify`. This makes the issuer check a tautology — a t…</div>
+<div class="kws"><span class="sev sev-high">high 8.1</span><span class="cve">CVE-2026-67532</span><span class="kw">jwt</span><span class="kw">session</span><span class="kw">token</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 1.281</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.7355" data-date="1797011918" data-sevrank="3" data-cvss="7.5" data-corrob="2" data-text="sdns: cd-bit query poisons shared cache - bogus records served to validating (cd=0) clients affected: github.com/semihalev/sdns. ### summary a validating sdns instance (dnssec = &quot;on&quot;) does not isolate the dnssec validation state of cached data across the cd (checking disabled) bit. a single query with cd=1 for a bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as noerror to subsequent cd=0 queries — which, per dnssec, must receive servfail. the effect is a dnssec downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends cd=1 (or an attacker able to send queries to the resolver) can suppress dnssec validation for other clients github dnssec ghsa — go cve-2026-85997 cve-2026-85998 high ghsa — go">
+<div class="rank ">15</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-g5mh-6738-qgh9" target="_blank" rel="noopener">sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients</a></h2>
+<div class="summary">Affected: github.com/semihalev/sdns. ### Summary A validating sdns instance (dnssec = &quot;on&quot;) does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the u…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-85997</span><span class="cve">CVE-2026-85998</span><span class="kw">github</span><span class="kw">dnssec</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-mqfw-f48p-2vc8" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.735</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.7061" data-date="1797033322" data-sevrank="3" data-cvss="7.5" data-corrob="12" data-text="d9: directus graphql field duplication denial of service affected: @wbce-d9/api, @wbce-d9/directus9. &gt; port of upstream [ghsa-7hmh-pfrp-vcx4](https://github.com/advisories/ghsa-7hmh-pfrp-vcx4) (cve-2024-39895). d9 inherits the vulnerable code from directus 9. fixed in d9 by #528, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ### summary a denial of service (dos) attack by field duplication in graphql is a type of attack where an attacker exploits the flexibility of graphql to overwhelm a server by requesting the same field multiple times in a single query. this can cause the server to perform redundant computations and consume excessive resources, leading to a denial of se github cve- ghsa — npm cve-2024-39895 cve-2025-30225 cve-2025-30350 cve-2025-53885 cve-2025-53886 cve-2026-35441 high ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm ghsa — npm">
+<div class="rank ">16</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-xgcf-vwwf-555c" target="_blank" rel="noopener">d9: Directus GraphQL Field Duplication Denial of Service</a></h2>
+<div class="summary">Affected: @wbce-d9/api, @wbce-d9/directus9. &gt; Port of upstream [GHSA-7hmh-pfrp-vcx4](https://github.com/advisories/GHSA-7hmh-pfrp-vcx4) (CVE-2024-39895). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #528, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` …</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="corrob">×12 reports</span><span class="cve">CVE-2024-39895</span><span class="cve">CVE-2025-30225</span><span class="cve">CVE-2025-30350</span><span class="kw">github</span><span class="kw">cve-</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-3422-566c-6jgv" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-vj8w-6ggc-jp53" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-x6rf-prwv-q8pp" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-8882-8vh7-g5jc" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a>, <a href="https://github.com/advisories/GHSA-x9gr-mm2r-m58r" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 0.706</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.5997" data-date="1797028083" data-sevrank="3" data-cvss="8.8" data-corrob="5" data-text="devguard: cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete affected: github.com/l3montree-dev/devguard. ### impact the webhook update and delete operations resolve the target webhook integration solely by its identifier and never verify that it belongs to the organization in the request path. an authenticated user who is only an administrator of their **own** organization can therefore modify or delete webhook integrations belonging to **any other organization**, given knowledge of the target webhook&#x27;s uuid. ``` put /organizations/{org}/integrations/webhook/{id} delete /organizations/{org}/integrations/webhook/{id} ``` both routes are placed under the organization “update access control” g github ghsa — go cve-2026-63480 cve-2026-77527 cve-2026-77562 cve-2026-77563 cve-2026-77566 high ghsa — go ghsa — go ghsa — go ghsa — go">
+<div class="rank ">17</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-gxhm-8569-26mq" target="_blank" rel="noopener">DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete</a></h2>
+<div class="summary">Affected: github.com/l3montree-dev/devguard. ### Impact The webhook update and delete operations resolve the target webhook integration solely by its identifier and never verify that it belongs to the organization in the request path. An authenticated user who is only an administ…</div>
+<div class="kws"><span class="sev sev-high">high 8.8</span><span class="corrob">×5 reports</span><span class="cve">CVE-2026-63480</span><span class="cve">CVE-2026-77527</span><span class="cve">CVE-2026-77562</span><span class="kw">github</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-pr5r-qq8m-ppjq" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a>, <a href="https://github.com/advisories/GHSA-479r-gv45-rqj9" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a>, <a href="https://github.com/advisories/GHSA-2r59-v6hw-47v8" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a>, <a href="https://github.com/advisories/GHSA-55x7-cxhh-m8j3" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.600</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.5915" data-date="1796990403" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="github confirms enterprise customer data exposure in breach of about 4,300 internal repositories the may supply chain attack on github exposed information that some of its enterprise customers had supplied to the company. the theft is now put at about 4,300 internal repositories, around 500 more than first reported. affected customers were notified yesterday, when the microsoft-owned developer platform published the findings of its completed review. that information sat in the company&#x27;s github supply chain breach the hacker news  high ">
+<div class="rank ">18</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html" target="_blank" rel="noopener">GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories</a></h2>
+<div class="summary">The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers were notified yesterday, when the Micros…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">github</span><span class="kw">supply chain</span><span class="kw">breach</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 11</span>
+<span>score 0.591</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.4440" data-date="1797028100" data-sevrank="3" data-cvss="0.0" data-corrob="1" data-text="convex-helpers stream and paginator cursors can bypass index range constraints affected: convex-helpers. ## summary in `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/readme.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/readme.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endcursor` it receives against the index range the query was declared with. when such a cursor falls outside the declared range (for example `q.eq(&quot; github ghsa — npm  high ">
+<div class="rank ">19</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-g5c8-w9fp-h5vm" target="_blank" rel="noopener">convex-helpers stream and paginator cursors can bypass index range constraints</a></h2>
+<div class="summary">Affected: convex-helpers. ## Summary In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`p…</div>
+<div class="kws"><span class="sev sev-high">high</span><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 0.444</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="high" data-overflow="true" data-score="0.3718" data-date="1796995800" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="zotero-mcp-server 0.18.1: hijacked mcp server drops malware | endor labs a hijacked maintainer account pushed a malicious release of a popular mcp server to pypi. ai clients started it automatically on macos and windows. endor labs flagged it 11 minutes after upload. pypi windows macos endor labs  high ">
+<div class="rank ">20</div>
+<div class="body">
+<h2><a href="https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper" target="_blank" rel="noopener">zotero-mcp-server 0.18.1: Hijacked MCP Server Drops Malware | Endor Labs</a></h2>
+<div class="summary">A hijacked maintainer account pushed a malicious release of a popular MCP server to PyPI. AI clients started it automatically on macOS and Windows. Endor Labs flagged it 11 minutes after upload.</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">pypi</span><span class="kw">windows</span><span class="kw">macos</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">Endor Labs</span>
+<span>Dec 11</span>
+<span>score 0.372</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2849" data-date="1796948655" data-sevrank="3" data-cvss="0.0" data-corrob="1" data-text="kanban: command execution via `runcommand` api is possible through dns rebinding affected: kanban. ### summary the `runcommand` trpc endpoint executes arbitrary shell commands with `shell: true`. the server does not validate the `host` header, making it vulnerable to dns rebinding. using dns rebinding, a remote attacker with zero access can reach this endpoint. requires tricking the user into visiting a url. the root cause for this issue is the server exposes a shell execution endpoint on localhost with no authentication — any client that can reach the port can execute arbitrary commands. cors is enabled which prevents csrf, but its still possible to reach this endpoint via dns rebinding si dns csrf ghsa — npm cve-2026-62678 high ">
+<div class="rank ">21</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-33x2-jv8j-4cxv" target="_blank" rel="noopener">Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding</a></h2>
+<div class="summary">Affected: kanban. ### Summary The `runCommand` tRPC endpoint executes arbitrary shell commands with `shell: true`. The server does not validate the `Host` header, making it vulnerable to DNS rebinding. Using DNS rebinding, a remote attacker with zero access can reach this endpoin…</div>
+<div class="kws"><span class="sev sev-high">high</span><span class="cve">CVE-2026-62678</span><span class="kw">dns</span><span class="kw">csrf</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 0.285</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2758" data-date="1797027260" data-sevrank="3" data-cvss="0.0" data-corrob="1" data-text="go-openapi swag: uncontrolled resource consumption via yaml anchor/alias expansion in yamltojson (&quot;billion laughs&quot;) (dos) affected: github.com/go-openapi/swag/yamlutils. ### summary `yamlutils.yamltojson` resolves yaml anchor/alias references by re-walking and re-expanding the aliased node tree on every reference (`yamlnode`, case `yaml.aliasnode`), rather than memoizing already-resolved aliases. a yaml document with a short chain of anchors, each does not benefit from the stdlib decoder&#x27;s built-in max-nesting-depth guard (in place since go 1.15). the same payload that crashes swag is rejected cleanly by `encoding/json.unmarshal`. ### impact denial of service: an unauthenticated remote attacker who can get a yaml document parsed by yamltojson `( node go  github ghsa — go cve-2026-85280 high ">
+<div class="rank ">22</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-hwp8-w8pv-xq8f" target="_blank" rel="noopener">go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (&quot;billion laughs&quot;) (DoS)</a></h2>
+<div class="summary">Affected: github.com/go-openapi/swag/yamlutils. ### Summary `yamlutils.YAMLToJSON` resolves YAML anchor/alias references by re-walking and re-expanding the aliased node tree on every reference (`yamlNode`, case `yaml.AliasNode`), rather than memoizing already-resolved aliases. A …</div>
+<div class="kws"><span class="sev sev-high">high</span><span class="cve">CVE-2026-85280</span><span class="kw">node</span><span class="kw">go </span><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.276</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2625" data-date="1797027861" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="fastcrw: ssrf via js-rendering (cdp) tiers bypasses url safety filter in crw allows attacker to read internal network responses via open redirect affected: crw-renderer, crw-server. **summary** in `crw-server`, the ssrf allow/deny-list (`crw_core::url_safety`) is enforced only once, against the caller-supplied `url`, before the request is dispatched to a renderer; the cdp-driven js-rendering tiers (lightpanda — the default js renderer — and chrome) then drive the target page via `page.navigate` and follow every subsequent redirect, js-triggered navigation, and in-page xhr/fetch entirely inside the browser&#x27;s own network stack, with no further call into `url_safety` at any point, allowing an authenticated (or, on a default no-key deployment, unauthenticated) caller who set chrome ssrf ghsa — rust cve-2026-87007 high ">
+<div class="rank ">23</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-5jp3-339h-vxqw" target="_blank" rel="noopener">fastCRW: SSRF via JS-Rendering (CDP) Tiers Bypasses URL Safety Filter in crw Allows Attacker to Read Internal Network Responses via Open Redirect</a></h2>
+<div class="summary">Affected: crw-renderer, crw-server. **Summary** In `crw-server`, the SSRF allow/deny-list (`crw_core::url_safety`) is enforced only once, against the caller-supplied `url`, before the request is dispatched to a renderer; the CDP-driven JS-rendering tiers (LightPanda — the default…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="cve">CVE-2026-87007</span><span class="kw">chrome</span><span class="kw">ssrf</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — rust</span>
+<span>Dec 11</span>
+<span>score 0.263</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="1.1700" data-date="1796933899" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="microsoft releases emergency patch for new iis zero-day exploited in attacks microsoft has released emergency out-of-band security updates to patch a new critical internet information services (iis) vulnerability that attackers exploited in zero-day attacks. [...] zero-day bleepingcomputer  critical ">
+<div class="rank ">24</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">Microsoft releases emergency patch for new IIS zero-day exploited in attacks</a></h2>
+<div class="summary">Microsoft has released emergency out-of-band security updates to patch a new critical Internet Information Services (IIS) vulnerability that attackers exploited in zero-day attacks. [...]</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">zero-day</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 10</span>
+<span>score 1.170</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.4644" data-date="1796884882" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="attackers target ivanti itsm just one day after patch released for cvss 10.0 rce flaw threat actors have been observed attempting to break into ivanti it service management (itsm) and execute arbitrary code, according to telemetry data from previdian. the threat intelligence firm said it observed an exploitation attempt targeting ivanti itsm through its global honeypot network. the activity took the form of a crafted http post request containing a json-based .net .net ivanti rce cvss the hacker news  critical ">
+<div class="rank ">25</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html" target="_blank" rel="noopener">Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw</a></h2>
+<div class="summary">Threat actors have been observed attempting to break into Ivanti IT Service Management (ITSM) and execute arbitrary code, according to telemetry data from Previdian. The threat intelligence firm said it observed an exploitation attempt targeting Ivanti ITSM through its global hon…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">.net</span><span class="kw">ivanti</span><span class="kw">rce</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 10</span>
+<span>score 0.464</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.4128" data-date="1796887621" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="apache patches critical http/2 flaw that could allow rce on servers using reverse dns lookups a critical flaw in apache http server&#x27;s http/2 module allows a remote attacker to corrupt the server&#x27;s memory, crash one of its child processes, and potentially lead to remote code execution. only servers that have http/2 turned on and that perform reverse dns lookups of a client&#x27;s address are affected. version 2.4.72, released yesterday, fixes the flaw. the apache software foundation dns rce the hacker news  critical ">
+<div class="rank ">26</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html" target="_blank" rel="noopener">Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups</a></h2>
+<div class="summary">A critical flaw in Apache HTTP Server&#x27;s HTTP/2 module allows a remote attacker to corrupt the server&#x27;s memory, crash one of its child processes, and potentially lead to remote code execution. Only servers that have HTTP/2 turned on and that perform reverse DNS lookups of a client…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">dns</span><span class="kw">rce</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 10</span>
+<span>score 0.413</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2851" data-date="1796904000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="systerel s2opc view csaf summary successful exploitation of this vulnerability may allow an attacker to forge a discovery entry. the following versions of systerel s2opc are affected: s2opc &amp;gt;=1.0.0|&amp;lt;1.7.4 (cve-2026-142466) cvss vendor equipment v3 6.5 systerel s2opc 1 vulnerability missing authentication for critical function background critical infrastructure sectors: critical manufacturing, energy, transportation systems countries/areas deployed: europe, north america company headquarters location: france vulnerabilities cve-2026-142466 when s2opc runs as a discovery server, registerserver2 is accept cve- cvss cisa advisories cve-2026-142466 critical ">
+<div class="rank ">27</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-06" target="_blank" rel="noopener">Systerel S2OPC</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability may allow an attacker to forge a discovery entry. The following versions of Systerel S2OPC are affected: S2OPC &amp;gt;=1.0.0|&amp;lt;1.7.4 (CVE-2026-142466) CVSS Vendor Equipment v3 6.5 Systerel S2OPC 1 Vulnerability Missin…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-142466</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 10</span>
+<span>score 0.285</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2763" data-date="1796904000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="sungrow logger1000a view csaf summary successful exploitation of these vulnerabilities could allow for an attacker to execute arbitrary code, gain unauthorized access to privileged accounts, or access hard-coded credentials. the following versions of sungrow logger1000a are affected: logger1000a cvss vendor equipment v3 9.9 sungrow logger1000a 4 vulnerabilities use of hard-coded credentials, hidden functionality, improper verification of cryptographic signature, use of hard-coded cryptographic key background critical infrastructure sectors: energy countries/areas deployed: worldwide company headquarters location: cvss cisa advisories  critical ">
+<div class="rank ">28</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04" target="_blank" rel="noopener">Sungrow Logger1000A</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of these vulnerabilities could allow for an attacker to execute arbitrary code, gain unauthorized access to privileged accounts, or access hard-coded credentials. The following versions of Sungrow Logger1000A are affected: Logger1000A CVS…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 10</span>
+<span>score 0.276</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2662" data-date="1796904000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="cyberpower systems powerpanel business edition (ppbe) view csaf summary successful exploitation of these vulnerabilities could allow an attacker to upload and execute arbitrary code. the following versions of cyberpower systems powerpanel business edition (ppbe) are affected: powerpanel business 4.12.4 (cve-2026-120992, cve-2026-123004) cvss vendor equipment v3 9.1 cyberpower powerpanel business 2 vulnerabilities unrestricted upload of file with dangerous type, improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;) background critical infrastructure sectors: energy, water and wastewater systems, healthcare and public healt cve- cvss cisa advisories cve-2026-120992 cve-2026-123004 critical ">
+<div class="rank ">29</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-02" target="_blank" rel="noopener">CyberPower Systems PowerPanel Business Edition (PPBE)</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to upload and execute arbitrary code. The following versions of CyberPower Systems PowerPanel Business Edition (PPBE) are affected: PowerPanel Business 4.12.4 (CVE-2026-120992, CVE-2026-123…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-120992</span><span class="cve">CVE-2026-123004</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 10</span>
+<span>score 0.266</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.2485" data-date="1796926022" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="threatsday: nvidia zero-click rce, linux backdoor returns, antivirus-killing driver + 18 more stories how much of a cyber attack can happen without anything looking out of place? quite a bit, judging by this week&#x27;s stories. even a genuine website, a routine software update, or a tool meant to stop malware can end up helping the wrong people. there’s also a strange gap between what attackers are already doing with ai and what researchers are still trying to understand about it. meanwhile, some linux rce backdoor the hacker news  critical ">
+<div class="rank ">30</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html" target="_blank" rel="noopener">ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories</a></h2>
+<div class="summary">How much of a cyber attack can happen without anything looking out of place? Quite a bit, judging by this week&#x27;s stories. Even a genuine website, a routine software update, or a tool meant to stop malware can end up helping the wrong people. There’s also a strange gap between wha…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">linux</span><span class="kw">rce</span><span class="kw">backdoor</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 10</span>
+<span>score 0.248</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.7812" data-date="1796942260" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="new palo alto networks pan-os flaw actively targeted in attacks palo alto networks is warning that threat actors are trying to exploit a high-severity vulnerability in its pan-os software for firewall appliances. [...] palo alto firewall exploit bleepingcomputer  high ">
+<div class="rank ">31</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/" target="_blank" rel="noopener">New Palo Alto Networks PAN-OS flaw actively targeted in attacks</a></h2>
+<div class="summary">Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances. [...]</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="kw">palo alto</span><span class="kw">firewall</span><span class="kw">exploit</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 10</span>
+<span>score 0.781</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="high" data-overflow="true" data-score="0.4774" data-date="1796904000" data-sevrank="3" data-cvss="8.0" data-corrob="1" data-text="sunhillo sureline view csaf summary successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device. the following versions of sunhillo sureline are affected: sureline &amp;lt;9.1.5 (cve-2026-105819, cve-2026-112350, cve-2026-112351, cve-2026-112352, cve-2026-119676, cve-2026-91031) cvss vendor equipment v3 9.8 sunhillo sureline 5 vulnerabilities use of hard-coded credentials, improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;), improper neutralization of special elements used in an os com exfiltration cve- cvss cisa advisories cve-2026-105819 cve-2026-112350 cve-2026-112351 cve-2026-112352 cve-2026-119676 cve-2026-91031 high ">
+<div class="rank ">32</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05" target="_blank" rel="noopener">Sunhillo Sureline</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device. The following versions of Sunhillo Sureline are affected: Sureline &amp;lt;9.1.5 (CVE-2026-105819, C…</div>
+<div class="kws"><span class="sev sev-high">high 8.0</span><span class="cve">CVE-2026-105819</span><span class="cve">CVE-2026-112350</span><span class="cve">CVE-2026-112351</span><span class="kw">exfiltration</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 10</span>
+<span>score 0.477</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="1.2370" data-date="1796844484" data-sevrank="4" data-cvss="10.0" data-corrob="2" data-text="enclave: sandbox escape - return-value sanitizer leaks host callback via proxy .map() affected: enclave-vm. ### summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#l158-l165 `sanitizevalue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -&gt; the attacker proxy&#x27;s `map` trap reads the host callback&#x27;s `.constructor` (host `function`) to generate code, achieving rce. ### poc ```js const g = this; const k = [&#x27;con&#x27;,&#x27;struc&#x27;,&#x27;tor&#x27;].join(&#x27;&#x27;); // constructor (no_constructor_access bypass) return new (g[[&#x27;pr&#x27;,&#x27;oxy&#x27;].join(&#x27;&#x27;)])([], { // proxy([], handler); array.isarray -&gt; true get: (t, key) =&gt; k github rce ghsa — npm cve-2026-85282 cve-2026-85283 critical ghsa — npm">
+<div class="rank ">33</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-6mpw-63xj-mghh" target="_blank" rel="noopener">Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()</a></h2>
+<div class="summary">Affected: enclave-vm. ### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165 `sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -&gt; the attacker …</div>
+<div class="kws"><span class="sev sev-critical">critical 10.0</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-85282</span><span class="cve">CVE-2026-85283</span><span class="kw">github</span><span class="kw">rce</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-grmc-r8vw-226r" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 09</span>
+<span>score 1.237</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.4845" data-date="1796774400" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="f5 big-ip apm: f5 big-ip apm improper neutralization of directives in dynamically evaluated code (&#x27;eval injection&#x27;) vulnerability f5 big-ip access policy manager (apm) contains an improper neutralization of directives in dynamically evaluated code vulnerability when apm is provisioned and a virtual desktop infrastructure (vdi) profile is configured. an unauthenticated remote attacker can send crafted requests that cause the traffic management microkernel (tmm) to execute attacker-supplied code. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. f5 cisa kev cve-2026-145717 critical ">
+<div class="rank ">34</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717" target="_blank" rel="noopener">F5 BIG-IP APM: F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#x27;Eval Injection&#x27;) Vulnerability</a></h2>
+<div class="summary">F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted reques…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-145717</span><span class="kw">f5</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 09</span>
+<span>score 0.485</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.3760" data-date="1796797329" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="ivanti, sap, and watchguard patch critical flaws, including three cvss 10.0 bugs requiring no login ivanti, sap, and watchguard released patches yesterday for critical flaws in their enterprise software and firewalls, including three rated a maximum 10.0 on the cvss scale that need no login to exploit. the most severe allows a remote attacker to run code on ivanti it service management (itsm) servers, while the other two allow outsiders to read and change protected data in sap commerce cloud ivanti watchguard exploit cvss the hacker news  critical ">
+<div class="rank ">35</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html" target="_blank" rel="noopener">Ivanti, SAP, and WatchGuard Patch Critical Flaws, Including Three CVSS 10.0 Bugs Requiring No Login</a></h2>
+<div class="summary">Ivanti, SAP, and WatchGuard released patches yesterday for critical flaws in their enterprise software and firewalls, including three rated a maximum 10.0 on the CVSS scale that need no login to exploit. The most severe allows a remote attacker to run code on Ivanti IT Service Ma…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">ivanti</span><span class="kw">watchguard</span><span class="kw">exploit</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 09</span>
+<span>score 0.376</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.3580" data-date="1796856814" data-sevrank="4" data-cvss="0.0" data-corrob="2" data-text="enclave: the host process can crash on node.js 24 when scripts are run repeatedly with @enclave-vm/core affected: @enclave-vm/core. ### summary on node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. v8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the enclave does, is that pattern. ### details all references are to v2.18.0. v8 returns the same compiled functions for the same source text, and a `vm.script` run in several contexts instantiates the same compiled functions in each. once such a function has baseline code, a new closure of it in a la node v8 ghsa — npm cve-2026-103934 cve-2026-129310 critical ghsa — npm">
+<div class="rank ">36</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-j3v4-xfqw-7r96" target="_blank" rel="noopener">Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core</a></h2>
+<div class="summary">Affected: @enclave-vm/core. ### Summary On Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts re…</div>
+<div class="kws"><span class="sev sev-critical">critical</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-103934</span><span class="cve">CVE-2026-129310</span><span class="kw">node</span><span class="kw">v8</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-r2vf-x7cg-3g52" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 09</span>
+<span>score 0.358</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.3357" data-date="1796845865" data-sevrank="4" data-cvss="9.1" data-corrob="3" data-text="zitadel: server-side request forgery (ssrf) in organization domain http verification affected: github.com/zitadel/zitadel. ### summary a server-side request forgery (ssrf) vulnerability was discovered in zitadel affecting: - **organization domain http verification:** verifies organization domain ownership by fetching a challenge token from an organization-controlled domain over https. organization domain http verification was not routed through the protected http client introduced in [ghsa-29jh-8cfq-rr8x](https://github.com/zitadel/zitadel/security/advisories/ghsa-29jh-8cfq-rr8x). instead, the challenge fetch used go&#x27;s default `http.get`, bypassing the internal denylist and related hardening (dns rebinding prot github token dns ssrf ghsa — go cve-2026-110796 cve-2026-110800 cve-2026-110801 critical ghsa — go ghsa — go">
+<div class="rank ">37</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-93hm-8q29-c8cr" target="_blank" rel="noopener">ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification</a></h2>
+<div class="summary">Affected: github.com/zitadel/zitadel. ### Summary A Server-Side Request Forgery (SSRF) vulnerability was discovered in Zitadel affecting: - **Organization Domain HTTP Verification:** Verifies organization domain ownership by fetching a challenge token from an organization-control…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.1</span><span class="corrob">×3 reports</span><span class="cve">CVE-2026-110796</span><span class="cve">CVE-2026-110800</span><span class="cve">CVE-2026-110801</span><span class="kw">github</span><span class="kw">token</span><span class="kw">dns</span><span class="kw">ssrf</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-45f2-5q3r-xgg6" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a>, <a href="https://github.com/advisories/GHSA-738m-7888-jfv8" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 09</span>
+<span>score 0.336</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.2793" data-date="1796799861" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="iis2bleed: researchers turn 7.5-rated windows flaw into unauthenticated rce on iis servers a flaw in http.sys, the windows driver that answers web requests for iis, can leak a server&#x27;s memory to anyone who can reach it over the network. researchers at the security companies hwg sababa and equixly demonstrated in a lab that the leak can expose an asp.net application&#x27;s cryptographic keys, allowing an attacker to run commands without logging in. microsoft fixed the flaw, tracked as .net windows rce the hacker news  critical ">
+<div class="rank ">38</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html" target="_blank" rel="noopener">IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers</a></h2>
+<div class="summary">A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server&#x27;s memory to anyone who can reach it over the network. Researchers at the security companies HWG Sababa and Equixly demonstrated in a lab that the leak can expose an ASP.NET application&#x27;s c…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">.net</span><span class="kw">windows</span><span class="kw">rce</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 09</span>
+<span>score 0.279</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="high" data-overflow="true" data-score="0.9999" data-date="1796814300" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="pyxcp 0.31.1 malware: pypi supply chain attack explained | endor labs pyxcp 0.31.1 on pypi was malicious: a hijacked maintainer account shipped an import-time dropper. see who is affected, the iocs, and how to remediate. pypi supply chain endor labs  high ">
+<div class="rank ">39</div>
+<div class="body">
+<h2><a href="https://www.endorlabs.com/learn/pyxcp-0-31-1-a-hijacked-maintainer-account-turned-a-signed-pypi-release-into-an-import-time-dropper" target="_blank" rel="noopener">pyxcp 0.31.1 Malware: PyPI Supply Chain Attack Explained | Endor Labs</a></h2>
+<div class="summary">pyxcp 0.31.1 on PyPI was malicious: a hijacked maintainer account shipped an import-time dropper. See who is affected, the IOCs, and how to remediate.</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">pypi</span><span class="kw">supply chain</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">Endor Labs</span>
+<span>Dec 09</span>
+<span>score 1.000</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.7367" data-date="1796853602" data-sevrank="3" data-cvss="7.1" data-corrob="3" data-text="django cms stored xss in page deletion confirmation allows editor-to-administrator privilege escalation affected: django-cms, django-cms. ## affected version notes verified by inspecting `cms/admin/pageadmin.py` at every release tag. the vulnerable branch was introduced by df4066639 (“fix: added the new delete confirmation for pages also to delete translation”, #8111, 2025-01-30) and is present in every 5.0.x and 5.1.x release. --- ## summary a user with permission to change pages can store html in a page&#x27;s url path via the **overwrite url** field. the page delete confirmation screen renders that value without escaping, so the markup executes in the browser of any user who opens the confirmation screen for that page — typica xss privilege escalation ghsa — pip  high ghsa — pip ghsa — pip">
+<div class="rank ">40</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-mgv8-5r6j-2gjq" target="_blank" rel="noopener">django CMS stored XSS in page deletion confirmation allows editor-to-administrator privilege escalation</a></h2>
+<div class="summary">Affected: django-cms, django-cms. ## Affected version notes Verified by inspecting `cms/admin/pageadmin.py` at every release tag. The vulnerable branch was introduced by df4066639 (“fix: Added the new delete confirmation for pages also to delete translation”, #8111, 2025-01-30) a…</div>
+<div class="kws"><span class="sev sev-high">high 7.1</span><span class="corrob">×3 reports</span><span class="kw">xss</span><span class="kw">privilege escalation</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-cx9c-3cc5-gg94" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — pip</a>, <a href="https://github.com/advisories/GHSA-79vf-xh44-8cpm" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — pip</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 09</span>
+<span>score 0.737</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.4764" data-date="1796854081" data-sevrank="3" data-cvss="7.5" data-corrob="2" data-text="imgproxy: svg sanitizer bypass: javascript: href on anchor elements survives sanitization affected: github.com/imgproxy/imgproxy/v4. ### summary there is a cross-site scripting (xss) vulnerability in imgproxy&#x27;s svg sanitization logic. when `imgproxy_sanitize_svg` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to filter `javascript:` scheme uris in `href` attributes on `&lt;a&gt;` elements. this means a malicious svg containing a clickable link with a `javascript:` payload will pass through sanitization completely intact, and any downstream application that treats the output as safe html could expose its users to xss. ### details the problem is that the href-stripping logic in javascript github xss ghsa — go cve-2026-115581 cve-2026-115583 high ghsa — go">
+<div class="rank ">41</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-96f3-j94p-x9jv" target="_blank" rel="noopener">imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization</a></h2>
+<div class="summary">Affected: github.com/imgproxy/imgproxy/v4. ### Summary There is a cross-site scripting (XSS) vulnerability in imgproxy&#x27;s SVG sanitization logic. When `IMGPROXY_SANITIZE_SVG` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to fi…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-115581</span><span class="cve">CVE-2026-115583</span><span class="kw">javascript</span><span class="kw">github</span><span class="kw">xss</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-55vq-g34m-xp8f" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 09</span>
+<span>score 0.476</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2982" data-date="1796844291" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="httpsign: remote unauthenticated panic in verifyrequest/verifyresponse via crafted signature-input component parameters affected: github.com/yaronf/httpsign. ### summary `httpsign` parses the client-supplied `signature-input` header as an rfc 8941 inner list and later iterates the attacker&#x27;s component list to build the signature base. several `field` accessors (`associatedrequest`, `structuredfield`, `binarysequence`, `trailer`, `optional`) perform unchecked `v.(bool)` type assertions on component parameters. because rfc 8941 permits any bare-item type as a parameter value, a single crafted component such as `&quot;x&quot;;req=1` causes an `interface conversion` panic inside `verifyrequest`/`verifyresponse` before any cryptographic check is reached. a remote github ghsa — go cve-2026-73859 high ">
+<div class="rank ">42</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-6wwm-chj6-h3p2" target="_blank" rel="noopener">httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters</a></h2>
+<div class="summary">Affected: github.com/yaronf/httpsign. ### Summary `httpsign` parses the client-supplied `Signature-Input` header as an RFC 8941 inner list and later iterates the attacker&#x27;s component list to build the signature base. Several `field` accessors (`associatedRequest`, `structuredFiel…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="cve">CVE-2026-73859</span><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 09</span>
+<span>score 0.298</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.2742" data-date="1796814462" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="hackers poison wordpress plugin notification feeds to plant hidden admin accounts cybersecurity researchers have disclosed details of a software supply chain attack targeting the extendthemes ecosystem by poisoning the notification feeds associated with eight wordpress plugins to run malicious javascript and create rogue administrator accounts. &quot;the attackers did not modify plugin source code on wordpress.org. instead, the threat actors poisoned the remote notification feeds javascript supply chain the hacker news  high ">
+<div class="rank ">43</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank" rel="noopener">Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts</a></h2>
+<div class="summary">Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts. &quot;The attackers …</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">javascript</span><span class="kw">supply chain</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 09</span>
+<span>score 0.274</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2183" data-date="1796856783" data-sevrank="3" data-cvss="8.0" data-corrob="1" data-text="ray data read_numpy deserialization of untrusted data via hardcoded allow_pickle=true affected: ray. ### summary ray is a distributed computing framework for ai and python workloads. in ray versions prior to 2.57.0, the `numpydatasource` used by the public `ray.data.read_numpy()` api calls `numpy.load()` with `allow_pickle=true` unconditionally on file contents, causing python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. because `allow_pickle=true` is bound before `**numpy_load_args` is forwarded, callers cannot restore numpy&#x27;s safer `allow_pickle=false` default through the public api; passing `allow_pickle=false` instead raises `typeerror`. an attack python deserialization ghsa — pip cve-2026-126195 high ">
+<div class="rank ">44</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-3pfc-79r8-p8r7" target="_blank" rel="noopener">Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True</a></h2>
+<div class="summary">Affected: ray. ### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, c…</div>
+<div class="kws"><span class="sev sev-high">high 8.0</span><span class="cve">CVE-2026-126195</span><span class="kw">python</span><span class="kw">deserialization</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 09</span>
+<span>score 0.218</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1983" data-date="1796855115" data-sevrank="3" data-cvss="7.3" data-corrob="1" data-text="contractcase: unauthenticated local grpc plugin load rce via unsanitized dynamic import() affected: @contract-case/case-connector, io.contract-testing.contractcase:contract-case. ### summary `@contract-case/case-connector@0.29.1` starts an unauthenticated grpc server on loopback when executed. the `load_plugin` request handler passes the caller-supplied `modulenames` field directly into a node.js dynamic `import()` call without any validation of the module specifier. because node.js 16+ supports `data:` uri esm imports, a local attacker who can reach the loopback port (by scanning `127.0.0.1`/`[::1]`) can inject a `data:text/javascript,…` uri and execute arbitrary javascript inside the victim&#x27;s `case-connector` node.js process with its full os privileges. ### details node javascript rce ghsa — npm cve-2026-71484 high ">
+<div class="rank ">45</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-q786-2x7v-hqmc" target="_blank" rel="noopener">ContractCase: Unauthenticated Local gRPC Plugin Load RCE via Unsanitized dynamic import()</a></h2>
+<div class="summary">Affected: @contract-case/case-connector, io.contract-testing.contractcase:contract-case. ### Summary `@contract-case/case-connector@0.29.1` starts an unauthenticated gRPC server on loopback when executed. The `LOAD_PLUGIN` request handler passes the caller-supplied `moduleNames` …</div>
+<div class="kws"><span class="sev sev-high">high 7.3</span><span class="cve">CVE-2026-71484</span><span class="kw">node</span><span class="kw">javascript</span><span class="kw">rce</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 09</span>
+<span>score 0.198</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1854" data-date="1796854867" data-sevrank="3" data-cvss="7.3" data-corrob="1" data-text="saulx utils: prototype pollution possible in deepmerge and deepmergearrays affected: @saulx/utils. # vulnerability disclosure report (server-side prototype pollution) --- ## title server-side prototype pollution in `@saulx/utils@6.7.2` via `deepmerge()` and `deepmergearrays()` --- ## summary `@saulx/utils` versions `&lt;= 6.7.2` are vulnerable to server-side prototype pollution (cwe-1321) in the `deepmergearrays()` and `deepmerge()` functions within node.js environments. when either function processes an object derived from untrusted input via `json.pares()`, a `__proto__` key is recursively assigned onto `object.prototype`, polluting the prototype of all objects in the running process. d node ghsa — npm cve-2026-113777 high ">
+<div class="rank ">46</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-h939-v5pf-p5xq" target="_blank" rel="noopener">Saulx Utils: Prototype pollution possible in deepMerge and deepMergeArrays</a></h2>
+<div class="summary">Affected: @saulx/utils. # Vulnerability Disclosure Report (Server-Side Prototype Pollution) --- ## Title Server-Side Prototype Pollution in `@saulx/utils@6.7.2` via `deepMerge()` and `deepMergeArrays()` --- ## Summary `@saulx/utils` versions `&lt;= 6.7.2` are vulnerable to server-si…</div>
+<div class="kws"><span class="sev sev-high">high 7.3</span><span class="cve">CVE-2026-113777</span><span class="kw">node</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 09</span>
+<span>score 0.185</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2666" data-date="1796731200" data-sevrank="4" data-cvss="9.5" data-corrob="2" data-text="siemens industrial edge management pro/virtual view csaf summary siemens is currently assessing the impact of java4shell (cve-2026-114938) on industrial edge. please check your industrial edge management (iem) setup and the underlying hardware. for your system to be exposed to this vulnerability, all of the following conditions must be met: - an affected jvm. including java runtimes bundled inside products. - intel and amd chips are affected in case they support a x86-64 cpu architecture with avx-512 vbmi - untrusted base64 reaching base64.getdecoded() or geturldecoded() - a jit-compiled decoder siemens has released new versions for the af java jvm edge cve- cisa advisories cve-2026-114938 critical cisa advisories">
+<div class="rank ">47</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07" target="_blank" rel="noopener">Siemens Industrial Edge Management Pro/Virtual</a></h2>
+<div class="summary">View CSAF Summary Siemens is currently assessing the impact of Java4Shell (CVE-2026-114938) on Industrial Edge. Please check your Industrial Edge Management (IEM) setup and the underlying hardware. For your system to be exposed to this vulnerability, all of the following conditio…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-114938</span><span class="kw">java</span><span class="kw">jvm</span><span class="kw">edge</span><span class="kw">cve-</span></div>
+<div class="also">also: <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05" target="_blank" rel="noopener" class="also-link cat-government">CISA Advisories</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 08</span>
+<span>score 0.267</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.2495" data-date="1796758228" data-sevrank="4" data-cvss="9.6" data-corrob="2" data-text="gogs: arbitrary file write via git diff --output argument injection in diffbinary affected: gogs.io/gogs. ## summary the `diffbinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary &lt;base&gt; &lt;head&gt;` without `--end-of-options`. an attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file writes on the server by creating a pull request. ## details ### root cause `git-module/repo_diff.go:163-173` constructs the diff command as: ```go cmd := newcommand(&quot;diff&quot;, &quot;--full-index&quot;, &quot;--binary&quot;, base, head) ``` when `head = &quot;--output=/path/to/target&quot;`, git interprets it as the `--output` option, writing diff content to an a go  ghsa — go cve-2026-82401 cve-2026-84362 critical ghsa — go">
+<div class="rank ">48</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-2grc-qr7q-6m36" target="_blank" rel="noopener">Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary</a></h2>
+<div class="summary">Affected: gogs.io/gogs. ## Summary The `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary &lt;base&gt; &lt;head&gt;` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitra…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.6</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-82401</span><span class="cve">CVE-2026-84362</span><span class="kw">go </span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-mxrh-2rxr-6mqc" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 08</span>
+<span>score 0.250</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.2327" data-date="1796710257" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="cisa warns of critical microsoft exchange flaw hackers are exploiting to target email accounts the u.s. cybersecurity and infrastructure security agency (cisa) on monday added a critical security flaw impacting microsoft exchange to its known exploited vulnerabilities (kev) catalog, citing evidence of active exploitation. the vulnerability, tracked as cve-2026-145693 (cvss score: 9.3), has been described as a spoofing vulnerability impacting exchange server. &quot;microsoft exchange server kev cve- cvss the hacker news cve-2026-145693 critical ">
+<div class="rank ">49</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html" target="_blank" rel="noopener">CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts</a></h2>
+<div class="summary">The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added a critical security flaw impacting Microsoft Exchange to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerability, tracked as CVE-2026-145693 (CVSS…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-145693</span><span class="kw">kev</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 08</span>
+<span>score 0.233</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2222" data-date="1796731200" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="cefaly connected view csaf summary successful exploitation of this vulnerability could allow an attacker to either take control of the active connection or impersonate a legitimate device. the following versions of cefaly connected are affected: connected vers:all/* (cve-2026-3414) cvss vendor equipment v3 8.1 cefaly connected 1 vulnerability use of hard-coded credentials background critical infrastructure sectors: healthcare and public health countries/areas deployed: north america, europe, australia company headquarters location: belgium vulnerabilities cve-2026-3414 cefaly connected uses a 6-digit bluetooth cve- cvss cisa advisories cve-2026-3414 critical ">
+<div class="rank ">50</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01" target="_blank" rel="noopener">CEFALY Connected</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to either take control of the active connection or impersonate a legitimate device. The following versions of CEFALY Connected are affected: Connected vers:all/* (CVE-2026-3414) CVSS Vendor Eq…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-3414</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 08</span>
+<span>score 0.222</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.1146" data-date="1796719697" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="hashicorp urges users to pause automated terraform and vault upgrades after ci attack hashicorp has restricted new software releases and advised users to temporarily avoid automated upgrades of terraform, vault, and its other products. the move follows an attack late last week in which the infrastructure software maker&#x27;s own automation accounts were used to run credential-stealing code in its repositories, researchers found. so far, &quot;we have not identified evidence that terraform credential the hacker news  critical ">
+<div class="rank ">51</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" target="_blank" rel="noopener">HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack</a></h2>
+<div class="summary">HashiCorp has restricted new software releases and advised users to temporarily avoid automated upgrades of Terraform, Vault, and its other products. The move follows an attack late last week in which the infrastructure software maker&#x27;s own automation accounts were used to run cr…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">terraform</span><span class="kw">credential</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 08</span>
+<span>score 0.115</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2815" data-date="1796764775" data-sevrank="3" data-cvss="8.2" data-corrob="1" data-text="syliud paypal plugin: access token leak and ssrf via unauthenticated paypal refund webhook affected: sylius/paypal-plugin, sylius/paypal-plugin. ### impact an unauthenticated attacker could leak a store&#x27;s paypal oauth 2.0 access token and use the server as an ssrf proxy. the refund webhook endpoint (`post /paypal-webhook/api/`, route `sylius_paypal_webhook_refund_order`) did not verify that requests actually originated from paypal. it read the refund resource url straight from the request body (`resource.links[rel=&quot;up&quot;].href`) and, while fetching that resource, attached the merchant&#x27;s paypal access token as an `authorization: bearer` header to a request sent to that url. because the url came from the unauthenticated request body, an oauth token ssrf ghsa — composer cve-2026-97388 high ">
+<div class="rank ">52</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-68x5-h4fj-7x4j" target="_blank" rel="noopener">Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook</a></h2>
+<div class="summary">Affected: sylius/paypal-plugin, sylius/paypal-plugin. ### Impact An unauthenticated attacker could leak a store&#x27;s PayPal OAuth 2.0 access token and use the server as an SSRF proxy. The refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_webhook_refund_order…</div>
+<div class="kws"><span class="sev sev-high">high 8.2</span><span class="cve">CVE-2026-97388</span><span class="kw">oauth</span><span class="kw">token</span><span class="kw">ssrf</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — composer</span>
+<span>Dec 08</span>
+<span>score 0.281</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2021" data-date="1796762062" data-sevrank="3" data-cvss="8.8" data-corrob="1" data-text="esphome: xss via malformed ssid in the captive portal affected: esphome. &gt; **who should care:** this is a targeted, close range attack that most operators will never face. every outcome, including the theft of the home wifi credentials, requires an attacker physically within wifi range of one specific device for the whole attack: in range to broadcast the fake networks that carry the payload, and in range as a client on the device&#x27;s fallback access point to receive anything the payload captures. there is no remote or scalable path and nothing is exposed to the internet. the highest impact, firmware takeover, adds two further requirements on top: the attacker must r xss ghsa — pip cve-2026-110781 high ">
+<div class="rank ">53</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-f5mx-f697-fcp9" target="_blank" rel="noopener">ESPHome: XSS via malformed SSID in the captive portal</a></h2>
+<div class="summary">Affected: esphome. &gt; **Who should care:** This is a targeted, close range attack that most operators will never face. Every outcome, including the theft of the home WiFi credentials, requires an attacker physically within WiFi range of one specific device for the whole attack: in…</div>
+<div class="kws"><span class="sev sev-high">high 8.8</span><span class="cve">CVE-2026-110781</span><span class="kw">xss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 08</span>
+<span>score 0.202</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1941" data-date="1796764660" data-sevrank="3" data-cvss="2.8" data-corrob="3" data-text="terragrunt: engine zip archive extraction has no size or file-count limits, enabling decompression bomb dos affected: github.com/gruntwork-io/terragrunt. ### summary terragrunt&#x27;s experimental iac engine feature downloads an engine archive from the location given by the `engine.source` value in your terragrunt configuration and extracts it locally. when that source is a direct url, terragrunt unpacks the returned zip archive without limiting the size of the extracted files or how many files are written to disk. a maliciously crafted, highly compressed archive (a &quot;[zip bomb](https://en.wikipedia.org/wiki/zip_bomb)&quot;, meaning a small compressed file that expands to a very large payload) can therefore fill all available disk space on the machine ru github ghsa — go cve-2026-104193 cve-2026-115761 cve-2026-64673 high ghsa — go ghsa — go">
+<div class="rank ">54</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-qchr-fph4-5x9f" target="_blank" rel="noopener">Terragrunt: Engine ZIP archive extraction has no size or file-count limits, enabling decompression bomb DoS</a></h2>
+<div class="summary">Affected: github.com/gruntwork-io/terragrunt. ### Summary Terragrunt&#x27;s experimental IaC engine feature downloads an engine archive from the location given by the `engine.source` value in your Terragrunt configuration and extracts it locally. When that source is a direct URL, Terr…</div>
+<div class="kws"><span class="sev sev-high">high 2.8</span><span class="corrob">×3 reports</span><span class="cve">CVE-2026-104193</span><span class="cve">CVE-2026-115761</span><span class="cve">CVE-2026-64673</span><span class="kw">github</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-mgh6-c957-m897" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a>, <a href="https://github.com/advisories/GHSA-hcvx-6gpv-2x44" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 08</span>
+<span>score 0.194</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1560" data-date="1796754899" data-sevrank="3" data-cvss="8.2" data-corrob="1" data-text="pygeoapi: sql injection in ogrprovider via unescaped attribute filter values and item identifiers affected: pygeoapi. ### impact pygeoapi.provider.ogr.ogrprovider constructs `ogrlayer.setattributefilter()` expressions by directly interpolating unescaped user input from ogc api - features query parameters and item identifiers. for sqlite/geopackage and relational database data sources, this allows sql injection into the underlying database engine. ### patches the issue has been patched in master branch and made available as part of the 0.23.5 release. the commit/fix can be found in b96765c9d49945bf3c265fe37dcae5dd343e2be7 ### workarounds users can safeguard existing applications by disabling collection bas sqlite sql injection ghsa — pip cve-2026-77576 high ">
+<div class="rank ">55</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-6x95-wq6m-qwpf" target="_blank" rel="noopener">pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers</a></h2>
+<div class="summary">Affected: pygeoapi. ### Impact pygeoapi.provider.ogr.OGRProvider constructs `OGRLayer.SetAttributeFilter()` expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers. For SQLite/GeoPackage and relational database data…</div>
+<div class="kws"><span class="sev sev-high">high 8.2</span><span class="cve">CVE-2026-77576</span><span class="kw">sqlite</span><span class="kw">sql injection</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 08</span>
+<span>score 0.156</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1500" data-date="1796754005" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="imgproxy source-address guard permits cgnat addresses affected: github.com/imgproxy/imgproxy. ## affected product imgproxy&#x27;s http/https source-image fetcher when `imgproxy_allow_private_source_addresses=false` and an untrusted party can select a source url. ## summary the source-address guard permits addresses in `100.64.0.0/10` because `verifysourcenetwork` relies on go&#x27;s `net.ip.isprivate()`, which does not classify the rfc 6598 shared address space as private. a request for a reachable cgnat address therefore proceeds to the tcp dial even when the private-source-address option is disabled. this behavior predates cve-2025-24354; that fix added the separate `isunspecified()` check github cve- ghsa — go cve-2026-115582 high ">
+<div class="rank ">56</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-8w7m-q6hg-mfqm" target="_blank" rel="noopener">imgproxy source-address guard permits CGNAT addresses</a></h2>
+<div class="summary">Affected: github.com/imgproxy/imgproxy. ## Affected product imgproxy&#x27;s HTTP/HTTPS source-image fetcher when `IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES=false` and an untrusted party can select a source URL. ## Summary The source-address guard permits addresses in `100.64.0.0/10` bec…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="cve">CVE-2026-115582</span><span class="kw">github</span><span class="kw">cve-</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 08</span>
+<span>score 0.150</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.2724" data-date="1796674504" data-sevrank="4" data-cvss="0.0" data-corrob="1" data-text="openbao - internal operation dispatching leads to token creation affected: github.com/openbao/openbao, github.com/openbao/openbao/v2. ### impact openbao&#x27;s request handling mechanism did not validate operation type when non-http api requests were created, such as with inline authentication and workflows. certain internal operation types would result in token issues when handled as a login request. while these operations would by default not specify policies, identity entity resolution would still occur, potentially leading to attached policies on this token. all existing community-maintained plugins did not perform policy resolution on any internal operations and thus token scope would be limited. ### patches this has been github token ghsa — go cve-2026-104088 critical ">
+<div class="rank ">57</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-rh46-vc3j-w2w3" target="_blank" rel="noopener">OpenBao - Internal Operation Dispatching Leads to Token Creation</a></h2>
+<div class="summary">Affected: github.com/openbao/openbao, github.com/openbao/openbao/v2. ### Impact OpenBao&#x27;s request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types would r…</div>
+<div class="kws"><span class="sev sev-critical">critical</span><span class="cve">CVE-2026-104088</span><span class="kw">github</span><span class="kw">token</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 07</span>
+<span>score 0.272</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.2692" data-date="1796648186" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="teamviewer warns of critical cvss 10.0 flaw that could allow remote code execution teamviewer on monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. the vulnerability, tracked as cve-2026-125690, carries a cvss score of 10.0, indicating maximum severity. &quot;successful exploitation could allow an attacker to execute code on affected devices over a network. cve- cvss the hacker news cve-2026-125690 critical ">
+<div class="rank ">58</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank" rel="noopener">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</a></h2>
+<div class="summary">TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maxi…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-125690</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 07</span>
+<span>score 0.269</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.2123" data-date="1796683728" data-sevrank="4" data-cvss="9.8" data-corrob="2" data-text="versity gateway: pre-auth ldap filter injection via access-key-id allows blind extraction of user secret keys affected: github.com/versity/versitygw. ### summary a pre-authentication ldap filter injection in the ldap iam backend allows any unauthenticated network attacker to extract the s3 secret key of any ldap-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges. ### details when versitygw is configured with the ldap iam backend (`--iam-ldap-*` flags), `ldapiamservice.buildsearchfilter()` interpolates the request&#x27;s access-key-id directly into an ldap search filter with no escaping: ```go // auth/iam_ldap.go (buildsearchfilter) searchfilter.w go  github iam s3 ghsa — go cve-2026-64853 cve-2026-64854 critical ghsa — go">
+<div class="rank ">59</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-h9jm-vfr6-ppcp" target="_blank" rel="noopener">Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys</a></h2>
+<div class="summary">Affected: github.com/versity/versitygw. ### Summary A pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and sub…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.8</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-64853</span><span class="cve">CVE-2026-64854</span><span class="kw">go </span><span class="kw">github</span><span class="kw">iam</span><span class="kw">s3</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-4j3m-92w4-89g3" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 07</span>
+<span>score 0.212</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1671" data-date="1796684270" data-sevrank="3" data-cvss="7.5" data-corrob="2" data-text="phonenumbers: unbounded allocation in format()/isvalidnumber() via untrusted phonenumber.numberofleadingzeros affected: github.com/nyaruka/phonenumbers, github.com/nyaruka/phonenumbers/v2. ### summary `getnationalsignificantnumber()` allocates a byte slice whose length is taken directly from the `number_of_leading_zeros` field of the `phonenumber` protobuf message, with no upper bound. this function is called transitively by `format`, `formatbypattern`, `isvalidnumber`, `getnumbertype`, `getregioncodefornumber`, `ispossiblenumber`, `gettimezonesfornumber` and others. an application that receives a `*phonenumbers.phonenumber` from an untrusted source (grpc, protobuf/json on a message queue, etc.) and then formats or validates it can be driven to allocate up to ~2 gib per call fro github ghsa — go cve-2026-81193 cve-2026-81492 high ghsa — go">
+<div class="rank ">60</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-4h7c-rcfg-mqmw" target="_blank" rel="noopener">phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros</a></h2>
+<div class="summary">Affected: github.com/nyaruka/phonenumbers, github.com/nyaruka/phonenumbers/v2. ### Summary `GetNationalSignificantNumber()` allocates a byte slice whose length is taken directly from the `number_of_leading_zeros` field of the `PhoneNumber` protobuf message, with no upper bound. T…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-81193</span><span class="cve">CVE-2026-81492</span><span class="kw">github</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-374v-j3m9-frpm" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — go</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 07</span>
+<span>score 0.167</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="" data-overflow="true" data-score="0.2338" data-date="1797046327" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="secure registry now supports the terraform registry: protect your infrastructure from compromised providers and modules secure registry now supports the terraform registry. protect your infrastructure from compromised providers and modules with cooldown and block list controls. terraform stepsecurity   ">
+<div class="rank ">61</div>
+<div class="body">
+<h2><a href="https://www.stepsecurity.io/blog/secure-registry-now-supports-the-terraform-registry-protect-your-infrastructure-from-compromised-providers-and-modules" target="_blank" rel="noopener">Secure Registry Now Supports the Terraform Registry: Protect Your Infrastructure from Compromised Providers and Modules</a></h2>
+<div class="summary">Secure Registry now supports the Terraform Registry. Protect your infrastructure from compromised providers and modules with cooldown and block list controls.</div>
+<div class="kws"><span class="kw">terraform</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">StepSecurity</span>
+<span>Dec 12</span>
+<span>score 0.234</span>
+</div></div>
+<div class="item" data-cat="build" data-sev="" data-overflow="true" data-score="0.0358" data-date="1797034273" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="improvements to github copilot usage reporting we fixed a bug that counted copilot code review as copilot cloud agent activity. we also changed how code review sessions are counted, so each review now counts once. you may see lower cloud agent co… the post improvements to github copilot usage reporting appeared first on the github blog . github github changelog   ">
+<div class="rank ">62</div>
+<div class="body">
+<h2><a href="https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/" target="_blank" rel="noopener">Improvements to GitHub Copilot usage reporting</a></h2>
+<div class="summary">We fixed a bug that counted Copilot code review as Copilot cloud agent activity. We also changed how code review sessions are counted, so each review now counts once. You may see lower cloud agent co… The post Improvements to GitHub Copilot usage reporting appeared first on The G…</div>
+<div class="kws"><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-build">GitHub Changelog</span>
+<span>Dec 12</span>
+<span>score 0.036</span>
+</div></div>
+<div class="item" data-cat="build" data-sev="" data-overflow="true" data-score="0.0356" data-date="1797035766" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="gpt-6.3 astra in github copilot gpt-6.3 astra, openai&#x27;s latest astra model, is now generally available in github copilot. it is designed for agentic coding, long-running tasks, and terminal work. in early testing, gpt-6.3 astra sol… the post gpt-6.3 astra in github copilot appeared first on the github blog . github github changelog   ">
+<div class="rank ">63</div>
+<div class="body">
+<h2><a href="https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/" target="_blank" rel="noopener">GPT-6.3 Astra in GitHub Copilot</a></h2>
+<div class="summary">GPT-6.3 Astra, OpenAI&#x27;s latest Astra model, is now generally available in GitHub Copilot. It is designed for agentic coding, long-running tasks, and terminal work. In early testing, GPT-6.3 Astra sol… The post GPT-6.3 Astra in GitHub Copilot appeared first on The GitHub Blog .</div>
+<div class="kws"><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-build">GitHub Changelog</span>
+<span>Dec 12</span>
+<span>score 0.036</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="" data-overflow="true" data-score="1.0006" data-date="1796998094" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="introducing wiz supply chain gateway ai coding agents install open-source packages at machine speed, creating new supply chain risks. learn how wiz supply chain gateway blocks malicious npm and pypi packages at install time using your policies and wiz threat intelligence. npm pypi supply chain wiz research   ">
+<div class="rank ">64</div>
+<div class="body">
+<h2><a href="https://www.wiz.io/blog/introducing-wiz-supply-chain-gateway" target="_blank" rel="noopener">Introducing Wiz Supply Chain Gateway</a></h2>
+<div class="summary">AI coding agents install open-source packages at machine speed, creating new supply chain risks. Learn how Wiz Supply Chain Gateway blocks malicious npm and PyPI packages at install time using your policies and Wiz threat intelligence.</div>
+<div class="kws"><span class="kw">npm</span><span class="kw">pypi</span><span class="kw">supply chain</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">Wiz Research</span>
+<span>Dec 11</span>
+<span>score 1.001</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.6927" data-date="1796949095" data-sevrank="2" data-cvss="6.7" data-corrob="2" data-text="holocron: remote code execution via git ext:: transport in a crafted webhook clone url (holocron-sync --webhook) affected: holocron-sync. ## impact the webhook listener passes the push event&#x27;s repository.clone_url unsanitized into git clone (sync_one_repo → _ensure_local_mirror in src/holocron/mirror.py). because the value is not restricted to an http(s) url, a clone_url using git&#x27;s ext:: transport — e.g. ext::sh -c &quot;id&quot; — causes git to execute an arbitrary command on the host. in affected versions the docker image also runs as root, so this is code execution as root inside the container. (a leading - in the value additionally allows git argument injection.) ## patches fixed in 1.4.1: clone_url must use an http(s) scheme, enf container docker ghsa — pip cve-2026-81512 cve-2026-81514 medium ghsa — pip">
+<div class="rank ">65</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-82ww-mx23-fmq6" target="_blank" rel="noopener">Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)</a></h2>
+<div class="summary">Affected: holocron-sync. ## Impact The webhook listener passes the push event&#x27;s repository.clone_url unsanitized into git clone (sync_one_repo → _ensure_local_mirror in src/holocron/mirror.py). Because the value is not restricted to an http(s) URL, a clone_url using git&#x27;s ext:: t…</div>
+<div class="kws"><span class="sev sev-medium">medium 6.7</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-81512</span><span class="cve">CVE-2026-81514</span><span class="kw">container</span><span class="kw">docker</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-fcw5-h6vw-hqqh" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — pip</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 11</span>
+<span>score 0.693</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.6257" data-date="1797027543" data-sevrank="2" data-cvss="0.0" data-corrob="1" data-text="abstractintegratedmodule: exposed authentication security vulnerability in the p2p layer affected: abstractintegratedmodule. ### vulnerabilities and impacts - abstractintegratedmodule has a vulnerability in its p2p layer using socket based comms, the vulnerability includes: - vulnerability — auth token logged in plaintext in specific edge cases during production (line 5929) confirmed: print(f&#x27;|| authenticating agent: {agent_id} with token: {token}&#x27;) logger.info(f&quot;[==] authenticating agent: {agent_id} with token: {token}&quot;) both stdout and log file contain the auth token in plaintext when the conditions matched during production, possible leftover of debugging process that only triggers in specific scenarios, still w token edge ghsa — pip cve-2026-97383 medium ">
+<div class="rank ">66</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-fph3-ppxq-vg3g" target="_blank" rel="noopener">AbstractIntegratedModule: Exposed authentication Security Vulnerability in the P2P Layer</a></h2>
+<div class="summary">Affected: AbstractIntegratedModule. ### Vulnerabilities and Impacts - AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: - Vulnerability — auth token logged in plaintext in specific edge Cases during production (lin…</div>
+<div class="kws"><span class="sev sev-medium">medium</span><span class="cve">CVE-2026-97383</span><span class="kw">token</span><span class="kw">edge</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 11</span>
+<span>score 0.626</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.5244" data-date="1797027287" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="zotero mcp server compromise delivers malfunctioning windows and macos malware a compromised zotero mcp server release on pypi delivers windows and macos malware. dynamic analysis reveals why both payloads failed to execute as intended. pypi windows macos socket blog   ">
+<div class="rank ">67</div>
+<div class="body">
+<h2><a href="https://socket.dev/blog/zotero-mcp-compromise?utm_medium=feed" target="_blank" rel="noopener">Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware</a></h2>
+<div class="summary">A compromised Zotero MCP server release on PyPI delivers Windows and macOS malware. Dynamic analysis reveals why both payloads failed to execute as intended.</div>
+<div class="kws"><span class="kw">pypi</span><span class="kw">windows</span><span class="kw">macos</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">Socket Blog</span>
+<span>Dec 11</span>
+<span>score 0.524</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.4535" data-date="1797020208" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="ryanair data breach at payment provider impacts 500,000 passengers irish airline ryanair has disclosed that a data breach at its third-party payment service provider, apexx, exposed the personal information of approximately 500,000 passengers. [...] breach bleepingcomputer   ">
+<div class="rank ">68</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" target="_blank" rel="noopener">Ryanair data breach at payment provider impacts 500,000 passengers</a></h2>
+<div class="summary">Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. [...]</div>
+<div class="kws"><span class="kw">breach</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 11</span>
+<span>score 0.453</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.3922" data-date="1797027574" data-sevrank="2" data-cvss="4.7" data-corrob="1" data-text="openlore: path traversal in openlore spec-generation writer via unsanitized llm-derived domain field affected: openlore. **summary**: an attacker who controls the content of a repository analyzed by `openlore generate` can cause the openspec spec-generation pipeline to write attacker-influenced markdown to an arbitrary filesystem path outside the target project, because the `domain` value returned by the stage-3 llm extraction call is used verbatim to build a spec&#x27;s output path with no traversal sanitization and no confinement check before `fs.writefile`. ## product openlore (`clay-good/openlore`), npm package `openlore`, spec-generation pipeline (`openlore generate` / the openspec-format generator + writer). npm ghsa — npm cve-2026-87001 medium ">
+<div class="rank ">69</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-5j8x-q7q6-58j5" target="_blank" rel="noopener">OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field</a></h2>
+<div class="summary">Affected: openlore. **Summary**: An attacker who controls the content of a repository analyzed by `openlore generate` can cause the OpenSpec spec-generation pipeline to write attacker-influenced Markdown to an arbitrary filesystem path outside the target project, because the `dom…</div>
+<div class="kws"><span class="sev sev-medium">medium 4.7</span><span class="cve">CVE-2026-87001</span><span class="kw">npm</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 0.392</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.2225" data-date="1796971354" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="malicious packages: 7 trojanized baileys forks auto-following channel… malicious packages: 7 trojanized baileys forks auto-following channels (npm), plus versions for @udmodz0/baileys (#1931) * malicious packages: 9 trojanized baileys forks auto-following channels (npm), plus versions for @udmodz0/baileys signed-off-by: wormsign &amp;lt;w0rmsign@proton.me&amp;gt; * drop @depaynika/baileys and @gwnshop/baileys (already reported in mal-2026-21621, mal-2026-21622) signed-off-by: wormsign &amp;lt;w0rmsign@proton.me&amp;gt; --------- signed-off-by: wormsign &amp;lt;w0rmsign@proton.me&amp;gt; co-authored-by: caleb brown &amp;lt;calebbrown@google.com&amp;gt; npm openssf malicious packages   ">
+<div class="rank ">70</div>
+<div class="body">
+<h2><a href="https://github.com/ossf/malicious-packages/commit/2175038d1c0f0ee5238979c2c7b50b94dd902ab7" target="_blank" rel="noopener">Malicious packages: 7 trojanized Baileys forks auto-following channel…</a></h2>
+<div class="summary">Malicious packages: 7 trojanized Baileys forks auto-following channels (npm), plus versions for @udmodz0/baileys (#1931) * Malicious packages: 9 trojanized Baileys forks auto-following channels (npm), plus versions for @udmodz0/baileys Signed-off-by: wormsign &amp;lt;w0rmsign@proton.…</div>
+<div class="kws"><span class="kw">npm</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">OpenSSF Malicious Packages</span>
+<span>Dec 11</span>
+<span>score 0.222</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.2193" data-date="1797011390" data-sevrank="2" data-cvss="0.0" data-corrob="1" data-text="deja-vu: agent config backups can expose credentials and crafted session ids can alter resume commands affected: github.com/vshulcz/deja-vu. ## summary two security weaknesses were found while reviewing deja-vu&#x27;s trust boundaries around agent-config installation and session resume. both are present in the current v0.12.0 release and in `main` at `0134378914a99f989f14ed8089fa88cc075e4663` (2026-07-18). 1. `deja install` creates long-lived `.bak` copies of agent configuration files with mode `0644`, and creates new agent config files with mode `0644`. these files can contain api keys in existing `mcpservers.*.env` blocks, exposing credentials to other local users on multi-user systems. 2. `deja resume` builds commands from session github session ghsa — go cve-2026-85991 medium ">
+<div class="rank ">71</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-x885-hr98-9crg" target="_blank" rel="noopener">deja-vu: Agent config backups can expose credentials and crafted session IDs can alter resume commands</a></h2>
+<div class="summary">Affected: github.com/vshulcz/deja-vu. ## Summary Two security weaknesses were found while reviewing deja-vu&#x27;s trust boundaries around agent-config installation and session resume. Both are present in the current v0.12.0 release and in `main` at `0134378914a99f989f14ed8089fa88cc07…</div>
+<div class="kws"><span class="sev sev-medium">medium</span><span class="cve">CVE-2026-85991</span><span class="kw">github</span><span class="kw">session</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.219</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.2149" data-date="1797008960" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="police seize chaos ransomware sites, confirm link to blacksuit in a joint press release on december 8, the oldenburg public prosecutor&#x27;s office and the lower saxony state criminal police office (lka) said investigators had continued monitoring the ransomware gang after the july 2025 blacksuit takedown. [...] ransomware bleepingcomputer   ">
+<div class="rank ">72</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" target="_blank" rel="noopener">Police seize Chaos ransomware sites, confirm link to BlackSuit</a></h2>
+<div class="summary">In a joint press release on December 8, the Oldenburg Public Prosecutor&#x27;s Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown. [...]</div>
+<div class="kws"><span class="kw">ransomware</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 11</span>
+<span>score 0.215</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.2139" data-date="1796967065" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="bump the actions-minor-updates group across 1 directory with 6 update… bump the actions-minor-updates group across 1 directory with 6 updates (#1936) bumps the actions-minor-updates group with 6 updates in the / directory: | package | from | to | | --- | --- | --- | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.3` | `4.39.5` | | [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.3` | `4.39.5` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.3` | `4.39.5` | | [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials) | `6.3.0` | github aws openssf malicious packages   ">
+<div class="rank ">73</div>
+<div class="body">
+<h2><a href="https://github.com/ossf/malicious-packages/commit/b84e31666f735d4decd9aeef9f5db982563530aa" target="_blank" rel="noopener">Bump the actions-minor-updates group across 1 directory with 6 update…</a></h2>
+<div class="summary">Bump the actions-minor-updates group across 1 directory with 6 updates (#1936) Bumps the actions-minor-updates group with 6 updates in the / directory: | Package | From | To | | --- | --- | --- | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.3` | …</div>
+<div class="kws"><span class="kw">github</span><span class="kw">aws</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">OpenSSF Malicious Packages</span>
+<span>Dec 11</span>
+<span>score 0.214</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.2112" data-date="1797027309" data-sevrank="2" data-cvss="0.0" data-corrob="1" data-text="btrfs-backup-ng: raw-target encryption silently ignored — backups written in plaintext affected: btrfs-backup-ng. ### summary a raw target (`raw://` / `raw+ssh://`) configured with `encrypt = &quot;gpg&quot;` or `encrypt = &quot;openssl_enc&quot;` was written **unencrypted**. the configuration loader dropped the `encrypt` / `gpg_recipient` / `gpg_keyring` / `openssl_cipher` settings, so the raw endpoint received no encryption method and produced plaintext stream files — with no error or warning. ### impact anyone who configured gpg or openssl encryption for a raw target has backups stored in cleartext, potentially on offsite or untrusted destinations. a documented feature silently failed to a security downgrade. ### patche openssl ssh ghsa — pip cve-2026-86057 medium ">
+<div class="rank ">74</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-vr25-6vrh-869j" target="_blank" rel="noopener">btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext</a></h2>
+<div class="summary">Affected: btrfs-backup-ng. ### Summary A raw target (`raw://` / `raw+ssh://`) configured with `encrypt = &quot;gpg&quot;` or `encrypt = &quot;openssl_enc&quot;` was written **unencrypted**. The configuration loader dropped the `encrypt` / `gpg_recipient` / `gpg_keyring` / `openssl_cipher` settings, …</div>
+<div class="kws"><span class="sev sev-medium">medium</span><span class="cve">CVE-2026-86057</span><span class="kw">openssl</span><span class="kw">ssh</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 11</span>
+<span>score 0.211</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.2082" data-date="1796967584" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="bump the go-minor-updates group across 1 directory with 2 updates (#1… bump the go-minor-updates group across 1 directory with 2 updates (#1937) bumps the go-minor-updates group with 2 updates in the / directory: [cloud.google.com/go/storage](https://github.com/googleapis/google-cloud-go) and [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2). updates `cloud.google.com/go/storage` from 1.71.0 to 1.71.1 - [release notes](https://github.com/googleapis/google-cloud-go/releases) - [changelog](https://github.com/googleapis/google-cloud-go/blob/main/changes.md) - [commits](https://github.com/googleapis/google-cloud-go/compare/compute/v1.71. github aws s3 openssf malicious packages   ">
+<div class="rank ">75</div>
+<div class="body">
+<h2><a href="https://github.com/ossf/malicious-packages/commit/d5eda0fe26a3b0a4bc3f6eedebfaf51b2c46a1da" target="_blank" rel="noopener">Bump the go-minor-updates group across 1 directory with 2 updates (#1…</a></h2>
+<div class="summary">Bump the go-minor-updates group across 1 directory with 2 updates (#1937) Bumps the go-minor-updates group with 2 updates in the / directory: [cloud.google.com/go/storage](https://github.com/googleapis/google-cloud-go) and [github.com/aws/aws-sdk-go-v2/service/s3](https://github.…</div>
+<div class="kws"><span class="kw">github</span><span class="kw">aws</span><span class="kw">s3</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">OpenSSF Malicious Packages</span>
+<span>Dec 11</span>
+<span>score 0.208</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="low" data-overflow="true" data-score="0.1890" data-date="1797027429" data-sevrank="1" data-cvss="3.1" data-corrob="1" data-text="async-upnp-client: ssrf via unvalidated service urls and weak discovery-location validation affected: async-upnp-client. ### impact a malicious upnp device on the local network — or an attacker able to inject ssdp responses — can cause an application using `async-upnp-client` to issue http requests to arbitrary internal or external hosts, including cloud-metadata endpoints (`169.254.169.254`), loopback services, and other internal systems. two weaknesses contribute: 1. **unvalidated service urls (primary).** after fetching a device description from a validated `location`, the library took the `controlurl`, `scpdurl`, and `eventsuburl` values from the description xml and resolved them with `urljoin()` ssrf ghsa — pip cve-2026-75515 low ">
+<div class="rank ">76</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-94v4-2fvf-ff8p" target="_blank" rel="noopener">async-upnp-client: SSRF via unvalidated service URLs and weak discovery-location validation</a></h2>
+<div class="summary">Affected: async-upnp-client. ### Impact A malicious UPnP device on the local network — or an attacker able to inject SSDP responses — can cause an application using `async-upnp-client` to issue HTTP requests to arbitrary internal or external hosts, including cloud-metadata endpoi…</div>
+<div class="kws"><span class="sev sev-low">low 3.1</span><span class="cve">CVE-2026-75515</span><span class="kw">ssrf</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 11</span>
+<span>score 0.189</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.1636" data-date="1796969282" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="add osv report for zotero-mcp-server 0.18.1 (pypi) (#1938) add osv report for zotero-mcp-server 0.18.1 (pypi) (#1938) signed-off-by: kunal singh &amp;lt;kunalsin9h@gmail.com&amp;gt; co-authored-by: caleb brown &amp;lt;calebbrown@google.com&amp;gt; pypi openssf malicious packages   ">
+<div class="rank ">77</div>
+<div class="body">
+<h2><a href="https://github.com/ossf/malicious-packages/commit/ae0fd82e63b54b809d693c540fc90f40d034c7d4" target="_blank" rel="noopener">Add OSV report for zotero-mcp-server 0.18.1 (PyPI) (#1938)</a></h2>
+<div class="summary">Add OSV report for zotero-mcp-server 0.18.1 (PyPI) (#1938) Signed-off-by: Kunal Singh &amp;lt;kunalsin9h@gmail.com&amp;gt; Co-authored-by: Caleb Brown &amp;lt;calebbrown@google.com&amp;gt;</div>
+<div class="kws"><span class="kw">pypi</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">OpenSSF Malicious Packages</span>
+<span>Dec 11</span>
+<span>score 0.164</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.1617" data-date="1797027763" data-sevrank="2" data-cvss="5.5" data-corrob="1" data-text="gortex: symlink following in indexer file-walk allows out-of-repo content disclosure via search_text affected: github.com/zzet/gortex. ## summary an improper link resolution flaw in gortex&#x27;s repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the `search_text` mcp tool&#x27;s live re-read sink, which never applies the project&#x27;s own `guardsymlinkwithinrepo` confinement check. ## product `zzet/gortex` — https://github.com/zzet/gortex ## tested version commit `b5a63e25c0719c8ce935e59abf85618e2b4b1e64` (`git describe`: `v0.62.0-35-gb5a63e25`), the repository head at audit time. github ghsa — go cve-2026-87003 medium ">
+<div class="rank ">78</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-6vhf-4wcm-2r83" target="_blank" rel="noopener">Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text</a></h2>
+<div class="summary">Affected: github.com/zzet/gortex. ## Summary An improper link resolution flaw in gortex&#x27;s repository indexer allows a symlinked *file* entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-o…</div>
+<div class="kws"><span class="sev sev-medium">medium 5.5</span><span class="cve">CVE-2026-87003</span><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 11</span>
+<span>score 0.162</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.1513" data-date="1796986738" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="github says hackers breached 4,300 internal repos in may incident in an update published thursday, github said that attackers breached approximately 4,300 internal repositories in a may 2026 incident. [...] github bleepingcomputer   ">
+<div class="rank ">79</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/" target="_blank" rel="noopener">GitHub says hackers breached 4,300 internal repos in May incident</a></h2>
+<div class="summary">In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident. [...]</div>
+<div class="kws"><span class="kw">github</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 11</span>
+<span>score 0.151</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.1507" data-date="1796949442" data-sevrank="2" data-cvss="5.9" data-corrob="1" data-text="tinyhttp: path traversal in `res.sendfile()` and `res.download()` when `root` option is not specified. affected: @tinyhttp/send. ### summary `res.sendfile()` and `res.download()` in `@tinyhttp/send` v2.2.5 fail to check for directory traversal sequences (`../`) when the `root` option is omitted. this allows an attacker to read **any file on the server filesystem** accessible to the node.js process (including `/etc/passwd`). ### details vulnerable part of the code: file: `@tinyhttp/send/dist/sendfile.js` (lines 30–37) ```js const filepath = root ? (() =&gt; { const normalizedpath = normalize(`.${sep}${path}`); if (up_path_regexp.test(normalizedpath)) throw new typeerror(&#x27;path must not contai node ghsa — npm cve-2026-85722 medium ">
+<div class="rank ">80</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-6j45-w2wp-gg6g" target="_blank" rel="noopener">tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.</a></h2>
+<div class="summary">Affected: @tinyhttp/send. ### Summary `res.sendFile()` and `res.download()` in `@tinyhttp/send` v2.2.5 fail to check for directory traversal sequences (`../`) when the `root` option is omitted. This allows an attacker to read **any file on the server filesystem** accessible to th…</div>
+<div class="kws"><span class="sev sev-medium">medium 5.9</span><span class="cve">CVE-2026-85722</span><span class="kw">node</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 11</span>
+<span>score 0.151</span>
+</div></div></div>
+<button class="show-more" id="show-more">show more <span class="show-more-count" id="show-more-count"></span></button>
+<div class="empty" id="empty" style="display:none">no matches</div>
+<footer><span>feedrank.security</span><span><a href="feedrank.xml">atom</a> · <a href="feedrank.json">json</a> · <a href="feedrank.md">md</a></span></footer>
+</div>
+<script>
+const items=Array.from(document.querySelectorAll('.item')),search=document.getElementById('search'),chips=document.querySelectorAll('.chip'),empty=document.getElementById('empty');
+const itemsContainer=document.getElementById('items'),showMore=document.getElementById('show-more'),showMoreCount=document.getElementById('show-more-count');
+const sortButtons=document.querySelectorAll('.sort');
+const TOTAL=items.length,INITIAL=10,STEP=20;
+let activeCat='all',activeSev=null,reveal=INITIAL;
+let sortKey='trending',sortDir='desc';
+
+// Sort direction defaults — what makes intuitive sense when picking each key
+const DEFAULT_DIR={trending:'desc',date:'desc',sevrank:'desc',corrob:'desc'};
+
+function isFiltering(){
+  return search.value.trim()!==''||activeCat!=='all'||activeSev!==null;
+}
+
+function applySort(){
+  // The `trending` and `sevrank` chips handle their own tiebreak chains
+  // below; `date` and `corrob` fall into the generic numeric branch.
+  const numeric={date:1,corrob:1};
+  const sorted=[...items].sort((a,b)=>{
+    let cmp;
+    if(sortKey==='trending'){
+      // 4-key sort mirroring server rank(): tier (crit/high vs rest), day,
+      // is-critical, score. data-date = freshest cluster-member date.
+      const at=parseFloat(a.dataset.sevrank||0)>=3?1:0;
+      const bt=parseFloat(b.dataset.sevrank||0)>=3?1:0;
+      cmp=at-bt;
+      if(cmp===0){
+        const ad=Math.floor(parseFloat(a.dataset.date||0)/86400);
+        const bd=Math.floor(parseFloat(b.dataset.date||0)/86400);
+        cmp=ad-bd;
+      }
+      if(cmp===0){
+        const ac=parseFloat(a.dataset.sevrank||0)===4?1:0;
+        const bc=parseFloat(b.dataset.sevrank||0)===4?1:0;
+        cmp=ac-bc;
+      }
+      if(cmp===0) cmp=parseFloat(a.dataset.score||0)-parseFloat(b.dataset.score||0);
+    }else if(sortKey==='sevrank'){
+      // Severity-primary, CVSS tiebreak so CVSS 10 critical items appear
+      // above CVSS 9.0 critical items within the same severity bucket.
+      cmp=parseFloat(a.dataset.sevrank||0)-parseFloat(b.dataset.sevrank||0);
+      if(cmp===0) cmp=parseFloat(a.dataset.cvss||0)-parseFloat(b.dataset.cvss||0);
+    }else if(numeric[sortKey]){
+      cmp=parseFloat(a.dataset[sortKey]||0)-parseFloat(b.dataset[sortKey]||0);
+    }
+    // Final tiebreak: score desc — keeps ordering predictable
+    if(cmp===0){
+      const as=parseFloat(a.dataset.score||0),bs=parseFloat(b.dataset.score||0);
+      cmp=as-bs;
+    }
+    return sortDir==='asc'?cmp:-cmp;
+  });
+  // Reorder DOM
+  const frag=document.createDocumentFragment();
+  sorted.forEach(it=>frag.appendChild(it));
+  itemsContainer.appendChild(frag);
+  itemsContainer.dataset.sortKey=sortKey;
+  // Update arrow indicators
+  sortButtons.forEach(b=>{
+    const a=b.querySelector('.arrow');
+    if(b.dataset.sort===sortKey){
+      b.classList.add('active');
+      a.textContent=sortDir==='asc'?'↑':'↓';
+    }else{
+      b.classList.remove('active');
+      a.textContent='';
+    }
+  });
+}
+
+function apply(){
+  const q=search.value.trim();let regex=null,plain=q.toLowerCase();
+  if(q.startsWith('/')&&q.endsWith('/')&&q.length>2){try{regex=new RegExp(q.slice(1,-1),'i');plain='';}catch(e){}}
+  let visible=0;
+  items.forEach(it=>{
+    const cat=it.dataset.cat,sev=it.dataset.sev,text=it.dataset.text;
+    let show=(activeCat==='all'||cat===activeCat);
+    if(show&&activeSev==='critical')show=sev==='critical';
+    if(show&&activeSev==='high')show=(sev==='critical'||sev==='high');
+    if(show&&q)show=regex?regex.test(text):text.includes(plain);
+    it.classList.toggle('hidden',!show);if(show)visible++;
+  });
+  empty.style.display=visible===0?'block':'none';
+  updateOverflow();
+}
+
+function updateOverflow(){
+  // When filtering OR when sorted by something other than the default feed,
+  // show all (overflow gating only makes sense for the default view).
+  if(isFiltering()||sortKey!=='trending'){
+    itemsContainer.classList.remove('collapsed');
+    showMore.style.display='none';
+    renumber();
+    return;
+  }
+  // In default-feed view, mark items past the reveal threshold as overflow.
+  // Walk current DOM order so the threshold respects the active sort.
+  let r=0;
+  Array.from(itemsContainer.children).forEach(it=>{
+    r++;
+    it.dataset.overflow=(r>reveal)?'true':'false';
+  });
+  if(reveal>=TOTAL){
+    itemsContainer.classList.remove('collapsed');
+    showMore.style.display='none';
+  }else{
+    itemsContainer.classList.add('collapsed');
+    showMore.style.display='block';
+    showMoreCount.textContent='('+(TOTAL-reveal)+' more)';
+  }
+  renumber();
+}
+
+function renumber(){
+  // Rewrite rank text to match each item's current visible position so the
+  // numbering stays consistent across sort changes and filter toggles.
+  // Skip items hidden by filter or by collapsed-overflow.
+  const collapsed=itemsContainer.classList.contains('collapsed');
+  let r=0;
+  Array.from(itemsContainer.children).forEach(it=>{
+    if(it.classList.contains('hidden')) return;
+    if(collapsed&&it.dataset.overflow==='true') return;
+    r++;
+    const el=it.querySelector('.rank');
+    if(!el) return;
+    el.textContent=r<10?('0'+r):String(r);
+    el.classList.remove('rank-1','rank-2','rank-3');
+    if(r<=3) el.classList.add('rank-'+r);
+  });
+}
+
+showMore.addEventListener('click',()=>{
+  reveal=Math.min(reveal+STEP,TOTAL);
+  updateOverflow();
+});
+
+sortButtons.forEach(b=>b.addEventListener('click',()=>{
+  const key=b.dataset.sort;
+  if(key===sortKey){
+    // Toggle direction
+    sortDir=sortDir==='asc'?'desc':'asc';
+  }else{
+    sortKey=key;
+    sortDir=DEFAULT_DIR[key]||'desc';
+  }
+  applySort();
+  updateOverflow();
+}));
+
+search.addEventListener('input',apply);
+chips.forEach(c=>c.addEventListener('click',()=>{
+  if(c.dataset.cat){chips.forEach(x=>{if(x.dataset.cat)x.classList.remove('active')});c.classList.add('active');activeCat=c.dataset.cat;}
+  else if(c.dataset.sev){if(c.classList.contains('active')){c.classList.remove('active');activeSev=null;}else{chips.forEach(x=>{if(x.dataset.sev)x.classList.remove('active')});c.classList.add('active');activeSev=c.dataset.sev;}}
+  apply();
+}));
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}
+  else if(e.key==='Escape'){
+    search.value='';activeCat='all';activeSev=null;
+    chips.forEach(x=>{x.classList.remove('active');if(x.dataset.cat==='all')x.classList.add('active');});
+    sortKey='trending';sortDir='desc';reveal=INITIAL;
+    applySort();apply();search.blur();
+  }
+});
+
+// Initial state
+itemsContainer.dataset.sortKey='trending';
+updateOverflow();
+</script>
+</body></html>
