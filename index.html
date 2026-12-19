@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>feedrank.security — Sat Dec 19 2026 · 12:15 UTC</title>
+<link rel="alternate" type="application/atom+xml" title="feedrank.security" href="feedrank.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f6f1e7; --bg-2:#ede5d3; --ink:#1a2540; --ink-2:#3a4566;
+  --rule:#cdbfa3; --accent:#b8331f; --accent-2:#c87633; --good:#4a6b3a;
+  --dim:#7a6c54; --hi:#fbe9b7;
+  --ft-text:'Inter',system-ui,-apple-system,sans-serif;
+  --ft-title:'Fraunces','Iowan Old Style',Georgia,serif;
+  --ft-read:'Source Serif 4','Iowan Old Style',Georgia,serif;
+  --ft-mono:'Recursive',ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--ft-text);
+  font-weight:400;line-height:1.55;font-size:15.5px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  background-image:repeating-linear-gradient(0deg,transparent 0 28px,rgba(26,37,64,0.03) 28px 29px);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+h1{font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 700;font-size:38px;letter-spacing:-0.02em;margin:0 0 4px;line-height:1.1}
+h1 .amp{color:var(--accent);font-variation-settings:"MONO" 0,"CASL" 1,"CRSV" 1;font-size:42px}
+.tag{color:var(--dim);font-size:13px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:10px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1}
+.meta b{color:var(--ink);font-weight:600}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 22px;border-bottom:1px dashed var(--rule);margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:9px 12px;border:1px solid var(--ink);background:var(--bg-2);color:var(--ink);font-family:var(--ft-mono);font-size:14px;font-variation-settings:"MONO" 1}
+.search:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.chip{padding:6px 11px;border:1px solid var(--ink-2);background:transparent;color:var(--ink-2);cursor:pointer;font-family:var(--ft-mono);font-size:12px;font-variation-settings:"MONO" 1}
+.chip:hover{background:var(--bg-2)}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sort-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 0 22px;border-bottom:1px dashed var(--rule);margin-bottom:22px}
+.sort-label{color:var(--dim);font-family:var(--ft-mono);font-size:11.5px;font-variation-settings:"MONO" 1;letter-spacing:0.05em;text-transform:uppercase;margin-right:4px}
+.sort{padding:5px 10px;border:1px solid transparent;background:transparent;color:var(--ink-2);cursor:pointer;font-family:var(--ft-mono);font-size:12px;font-variation-settings:"MONO" 1;display:inline-flex;align-items:center;gap:4px}
+.sort:hover{color:var(--ink);background:var(--bg-2)}
+.sort.active{color:var(--ink);font-variation-settings:"MONO" 1,"wght" 600;border-color:var(--rule);background:var(--bg-2)}
+.sort .arrow{display:inline-block;min-width:8px;color:var(--accent);font-size:11px;font-variation-settings:"wght" 700}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.body{min-width:0;overflow-wrap:anywhere}
+.item.hidden{display:none}
+.rank{font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 500;font-size:22px;color:var(--ink-2);text-align:right;padding-top:2px;font-feature-settings:"tnum"}
+.rank-1,.rank-2,.rank-3{color:var(--accent);font-variation-settings:"MONO" 1,"wght" 700}
+.body h2{margin:0 0 8px;font-family:var(--ft-title);font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.012em;font-variation-settings:"opsz" 24,"SOFT" 30}
+.body h2 a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.body h2 a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.summary{color:var(--ink-2);font-family:var(--ft-read);font-size:15px;line-height:1.55;margin:6px 0 10px}
+.kws{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.kw{font-size:11px;padding:2px 7px;background:var(--hi);color:var(--ink);font-family:var(--ft-mono);font-variation-settings:"MONO" 1;border:1px solid var(--rule)}
+.sev{display:inline-block;font-size:10px;padding:2px 7px;margin-right:6px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 600;letter-spacing:0.05em;text-transform:uppercase;border:1px solid}
+.sev-critical{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.sev-high{background:var(--accent-2);color:var(--bg);border-color:var(--accent-2)}
+.sev-medium{background:var(--bg-2);color:var(--ink);border-color:var(--ink-2)}
+.sev-low{background:var(--bg-2);color:var(--dim);border-color:var(--rule)}
+.cve{font-size:10px;padding:2px 6px;margin-right:4px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1;color:var(--ink-2);border:1px dashed var(--rule);background:transparent}
+.corrob{display:inline-block;font-size:10px;padding:2px 7px;margin-right:6px;background:var(--ink);color:var(--bg);font-family:var(--ft-mono);font-variation-settings:"MONO" 1,"wght" 600}
+.also{margin-top:8px;padding-top:6px;border-top:1px dotted var(--rule);font-size:12px;color:var(--dim);font-family:var(--ft-mono);font-variation-settings:"MONO" 1}
+.also-link{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--rule);margin:0 2px}
+.also-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.also-link.cat-advisory{color:var(--accent)}
+.also-link.cat-research{color:var(--ink-2)}
+.also-link.cat-aggregator{color:var(--accent-2)}
+.also-link.cat-government{color:var(--good)}
+.right{text-align:right;font-size:11.5px;color:var(--dim);font-family:var(--ft-mono);font-variation-settings:"MONO" 1;min-width:150px;display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.right .src{color:var(--ink);font-weight:500}
+.right .src.cat-advisory{color:var(--accent)}
+.right .src.cat-research{color:var(--ink-2)}
+.right .src.cat-aggregator{color:var(--accent-2)}
+.right .src.cat-government{color:var(--good)}
+.empty{padding:60px 20px;text-align:center;color:var(--dim);font-family:var(--ft-mono)}
+.items.collapsed .item[data-overflow="true"]{display:none}
+.show-more{display:none;margin:24px auto 0;padding:10px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--ft-mono);font-size:13px;font-variation-settings:"MONO" 1;cursor:pointer;letter-spacing:0.02em}
+.show-more:hover{background:var(--ink);color:var(--bg)}
+.show-more-count{color:var(--dim);margin-left:6px}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);color:var(--dim);font-size:12px;font-family:var(--ft-mono);font-variation-settings:"MONO" 1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:24px 18px 60px;max-width:100%}
+  .item{grid-template-columns:32px minmax(0,1fr);gap:14px;padding:16px 0}
+  .right{grid-column:2;text-align:left;min-width:0;font-size:11.5px}
+  h1{font-size:30px}
+  .body h2{font-size:17.5px;letter-spacing:-0.01em}
+  .summary{font-size:14.5px}
+  .also{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>feedrank<span class="amp">.</span>security</h1>
+<div class="tag">supply chain &amp; infra security</div>
+<div class="meta">
+<span><b>30</b> sources</span>
+<span><b>5</b>d window</span>
+<span>generated <b>Sat Dec 19 2026 · 12:15 UTC</b></span>
+</div>
+</header>
+<div class="controls">
+<input class="search" id="search" placeholder="filter…  (regex: /pattern/)">
+<button class="chip active" data-cat="all">all</button>
+<button class="chip" data-cat="advisory">advisory</button>
+<button class="chip" data-cat="research">research</button>
+<button class="chip" data-cat="aggregator">aggregator</button>
+<button class="chip" data-cat="government">gov</button>
+<button class="chip" data-cat="build">build</button>
+<span style="width:1px;background:var(--rule);margin:0 6px"></span>
+<button class="chip" data-sev="critical">critical only</button>
+<button class="chip" data-sev="high">high+</button>
+</div>
+<div class="sort-row">
+<span class="sort-label">sort:</span>
+<button class="sort active" data-sort="trending">trending <span class="arrow">↓</span></button>
+<button class="sort" data-sort="date">date <span class="arrow"></span></button>
+<button class="sort" data-sort="sevrank">severity <span class="arrow"></span></button>
+<button class="sort" data-sort="corrob">reports <span class="arrow"></span></button>
+</div>
+<div class="items collapsed" id="items"><div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.5269" data-date="1797665034" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="google finds new way to trigger critical linux kernel flaw without multipath tcp a critical flaw in the linux kernel&#x27;s tcp code has been triggered over a single ordinary tcp connection, in a lab test that google project zero researcher jann horn published yesterday. the result shows that a server is not out of the flaw&#x27;s reach just because multipath tcp is switched off. a kernel fix has been available since october. horn ran the test on a modified kernel that widened the linux kernel the hacker news  critical ">
+<div class="rank rank-1">01</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a></h2>
+<div class="summary">A critical flaw in the Linux kernel&#x27;s TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw&#x27;s reach just because Multipath TCP is sw…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">linux</span><span class="kw">kernel</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 19</span>
+<span>score 0.527</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="false" data-score="0.5710" data-date="1797662946" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="hackers exploit two acronis backup plugin flaws threatening linux hosting servers the u.s. cybersecurity and infrastructure security agency (cisa), on friday, added two high-severity security vulnerabilities impacting impacting acronis backup plugin for cpanel and webhost manager (whm) to its known exploited vulnerabilities (kev) catalog, following reports of active exploitation. the pair of vulnerabilities affects the acronis backup plugin for cpanel and whm for linux linux exploit kev the hacker news  high ">
+<div class="rank rank-2">02</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers</a></h2>
+<div class="summary">The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of …</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="kw">linux</span><span class="kw">exploit</span><span class="kw">kev</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 19</span>
+<span>score 0.571</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="1.1700" data-date="1797571099" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="critical vmware flaws could enable vm escape and arbitrary code execution on hosts broadcom on thursday released updates to address 13 security vulnerabilities impacting vmware esx, vcenter, workstation, fusion, and remote console, including three critical-severity issues that could be exploited to execute arbitrary code on the system. four of the 13 vulnerabilities can lead to code execution on the system running the affected vmware software cve-2026-149556 (cvss score: vmware vcenter cve- cvss the hacker news cve-2026-149556 critical ">
+<div class="rank rank-3">03</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html" target="_blank" rel="noopener">Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts</a></h2>
+<div class="summary">Broadcom on Thursday released updates to address 13 security vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Remote Console, including three critical-severity issues that could be exploited to execute arbitrary code on the system. Four of the 13 vulnerabil…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-149556</span><span class="kw">vmware</span><span class="kw">vcenter</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 18</span>
+<span>score 1.170</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="false" data-score="0.9130" data-date="1797615875" data-sevrank="4" data-cvss="9.5" data-corrob="5" data-text="acronis acronis backup: acronis backup improper authorization vulnerability acronis backup plugin for cpanel &amp; whm contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. privilege escalation cisa kev cve-2026-146857 cve-2026-146859 cve-2026-146868 cve-2026-146879 cve-2026-146888 cve-2026-152070 cve-2026-152079 critical cisa kev cisa kev cisa advisories the hacker news">
+<div class="rank ">04</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener">Acronis Acronis Backup: Acronis Backup Improper Authorization Vulnerability</a></h2>
+<div class="summary">Acronis Backup plugin for cPanel &amp; WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 P…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×5 reports</span><span class="cve">CVE-2026-146857</span><span class="cve">CVE-2026-146859</span><span class="cve">CVE-2026-146868</span><span class="kw">privilege escalation</span></div>
+<div class="also">also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146857" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener" class="also-link cat-government">CISA Advisories</a>, <a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener" class="also-link cat-aggregator">The Hacker News</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 18</span>
+<span>score 0.913</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.7273" data-date="1797593088" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="new barracuda esg vulnerability exploited in zero-day attacks barracuda networks has released security patches to fix an email security gateway (esg) vulnerability exploited in command injection attacks. [...] barracuda zero-day bleepingcomputer  critical ">
+<div class="rank ">05</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">New Barracuda ESG vulnerability exploited in zero-day attacks</a></h2>
+<div class="summary">Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">barracuda</span><span class="kw">zero-day</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 18</span>
+<span>score 0.727</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="false" data-score="0.7122" data-date="1797584168" data-sevrank="4" data-cvss="9.0" data-corrob="6" data-text="barracuda networks email security gateway (esg): barracuda email security gateway os command injection vulnerability barracuda email security gateway (esg) contains an os command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. successful exploitation may result in root-level access to the appliance. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. barracuda cisa kev cve-2026-133146 cve-2026-151754 cve-2026-154269 critical cisa kev cisa kev cisa advisories ox security the hacker news">
+<div class="rank ">06</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener">Barracuda Networks Email Security Gateway (ESG): Barracuda Email Security Gateway OS Command Injection Vulnerability</a></h2>
+<div class="summary">Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the app…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="corrob">×6 reports</span><span class="cve">CVE-2026-133146</span><span class="cve">CVE-2026-151754</span><span class="cve">CVE-2026-154269</span><span class="kw">barracuda</span></div>
+<div class="also">also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133146" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener" class="also-link cat-government">CISA Advisories</a>, <a href="https://www.ox.security/blog/cve-2026-154269-unauthenticated-drupal-jsonapi-flaw-exploited-in-the-wild/" target="_blank" rel="noopener" class="also-link cat-research">OX Security</a>, <a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html" target="_blank" rel="noopener" class="also-link cat-aggregator">The Hacker News</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 18</span>
+<span>score 0.712</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.6417" data-date="1797571303" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="critical servicenow ai platform bug exploited in attacks allows unauthenticated code execution servicenow has shipped updates to fix three security flaws in the servicenow ai platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. tracked as cve-2026-138442 (cvss score: 9.3), the vulnerability is a sandbox escape flaw that could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code. &quot; cve- cvss the hacker news cve-2026-138442 critical ">
+<div class="rank ">07</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener">Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution</a></h2>
+<div class="summary">ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance. Tracked as CVE-2026-138442 (CVSS score: 9.3), the vulnerability is a sandbox escape flaw …</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-138442</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 18</span>
+<span>score 0.642</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.4606" data-date="1797571286" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="sonicwall warns of suspected exploitation attempts targeting critical sma 1000 vulnerability sonicwall has released security fixes to address a critical vulnerability impacting sma 1000 series appliances that&#x27;s believed to have witnessed exploitation attempts in the wild. the vulnerability, tracked as cve-2026-152654 (cvss score: 9.8), has been described as a case of authentication bypass in the management api. &quot;the management console rest api of sonicwall sma 1000 series appliances sonicwall in the wild authentication bypass cve- cvss the hacker news cve-2026-152654 critical ">
+<div class="rank ">08</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" target="_blank" rel="noopener">SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability</a></h2>
+<div class="summary">SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that&#x27;s believed to have witnessed exploitation attempts in the wild. The vulnerability, tracked as CVE-2026-152654 (CVSS score: 9.8), has been described as a case of aut…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-152654</span><span class="kw">sonicwall</span><span class="kw">in the wild</span><span class="kw">authentication bypass</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 18</span>
+<span>score 0.461</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="false" data-score="0.4184" data-date="1797585392" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="sonicwall warns of critical sma1000 flaw targeted in attacks sonicwall warned customers that attackers are targeting a critical sma1000 authentication bypass vulnerability patched on thursday. [...] sonicwall authentication bypass bleepingcomputer  critical ">
+<div class="rank ">09</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener">SonicWall warns of critical SMA1000 flaw targeted in attacks</a></h2>
+<div class="summary">SonicWall warned customers that attackers are targeting a critical SMA1000 authentication bypass vulnerability patched on Thursday. [...]</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">sonicwall</span><span class="kw">authentication bypass</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 18</span>
+<span>score 0.418</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="critical" data-overflow="false" data-score="0.2551" data-date="1797623832" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="llamafactory fsdp2 rce: unsafe deserialization in the v1 training plugin fine-tuning a model from hugging face hub can run attacker code on your training host before the first gradient is computed. no patch is available. overview if you&amp;#8217;ve fine-tuned a large language model in the last two years, there&amp;#8217;s a good chance you&amp;#8217;ve used llamafactory. it&amp;#8217;s become a standard tool for practitioners who want lora, [&amp;#8230;] the post llamafactory fsdp2 rce: unsafe deserialization in the v1 training plugin appeared first on ox security . rce deserialization ox security  critical ">
+<div class="rank ">10</div>
+<div class="body">
+<h2><a href="https://www.ox.security/blog/llamafactory-fsdp2-rce-unsafe-deserialization-in-the-v1-training-plugin/" target="_blank" rel="noopener">LlamaFactory FSDP2 RCE: Unsafe Deserialization in the v1 Training Plugin</a></h2>
+<div class="summary">Fine-tuning a model from Hugging Face Hub can run attacker code on your training host before the first gradient is computed. No patch is available. Overview If you&amp;#8217;ve fine-tuned a large language model in the last two years, there&amp;#8217;s a good chance you&amp;#8217;ve used Llam…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="kw">rce</span><span class="kw">deserialization</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">OX Security</span>
+<span>Dec 18</span>
+<span>score 0.255</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="critical" data-overflow="true" data-score="0.2443" data-date="1797552000" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="oracle24shell: pre-authentication rce in oracle database (cve-2026-127507) cve-2026-127507 (oracle24shell) is a pre-authentication rce in oracle database xml db, present since 2002 and fixed in the december 2026 cpu. datadog security research reproduced command execution on the default configuration and built detection content for the crash telemetry it leaves behind. datadog rce cve- datadog security labs cve-2026-127507 critical ">
+<div class="rank ">11</div>
+<div class="body">
+<h2><a href="https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/" target="_blank" rel="noopener">Oracle24Shell: Pre-authentication RCE in Oracle Database (CVE-2026-127507)</a></h2>
+<div class="summary">CVE-2026-127507 (Oracle24Shell) is a pre-authentication RCE in Oracle Database XML DB, present since 2002 and fixed in the December 2026 CPU. Datadog Security Research reproduced command execution on the default configuration and built detection content for the crash telemetry it…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-127507</span><span class="kw">datadog</span><span class="kw">rce</span><span class="kw">cve-</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">Datadog Security Labs</span>
+<span>Dec 18</span>
+<span>score 0.244</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2331" data-date="1797552000" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="mitel micollab: mitel micollab untrusted search path vulnerability mitel micollab contains an untrusted search path vulnerability in the nupoint unified messaging (npm) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. npm cisa kev cve-2026-155117 critical ">
+<div class="rank ">12</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155117" target="_blank" rel="noopener">Mitel MiCollab: Mitel MiCollab Untrusted Search Path Vulnerability</a></h2>
+<div class="summary">Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration …</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-155117</span><span class="kw">npm</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 18</span>
+<span>score 0.233</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.6508" data-date="1797616723" data-sevrank="3" data-cvss="8.8" data-corrob="1" data-text="plumber: remote code execution and arbitrary file read from untrusted repositories affected: getplumber/plumber, github.com/getplumber/plumber. ### overview plumber reads settings and ci files from the repository it analyzes. when plumber runs against an untrusted branch, for example a fork pull request or merge request pipeline, those files are controlled by the attacker. two separate flaws let a crafted repository act on the machine that runs `plumber analyze`. this matters most in ci. how much it exposes depends on the platform and the trigger: some setups only give the attacker an ephemeral runner, while others expose the job&#x27;s tokens and secrets. see the impact section for details. issue 1 (remote code execution) was fixed in v github runner ghsa — go  high ">
+<div class="rank ">13</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-w2xj-4v44-6rqr" target="_blank" rel="noopener">plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories</a></h2>
+<div class="summary">Affected: getplumber/plumber, github.com/getplumber/plumber. ### Overview Plumber reads settings and CI files from the repository it analyzes. When plumber runs against an untrusted branch, for example a fork pull request or merge request pipeline, those files are controlled by t…</div>
+<div class="kws"><span class="sev sev-high">high 8.8</span><span class="kw">github</span><span class="kw">runner</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — go</span>
+<span>Dec 18</span>
+<span>score 0.651</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.6154" data-date="1797573654" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="hackers exploit two more acronis backup flaws in cpanel privilege escalation attacks attackers have used two more flaws in the acronis backup plugin for cpanel &amp;amp; whm in &quot;limited, targeted attacks,&quot; acronis, the backup and data protection company, said this week. both are high-severity privilege escalation flaws, meaning an attacker who already holds a low-privileged account on an affected linux hosting server could use them to gain more access. a fixed build, 1.9.3.1039, is linux exploit privilege escalation the hacker news  high ">
+<div class="rank ">14</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html" target="_blank" rel="noopener">Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks</a></h2>
+<div class="summary">Attackers have used two more flaws in the Acronis Backup plugin for cPanel &amp;amp; WHM in &quot;limited, targeted attacks,&quot; Acronis, the backup and data protection company, said this week. Both are high-severity privilege escalation flaws, meaning an attacker who already holds a low-pri…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="kw">linux</span><span class="kw">exploit</span><span class="kw">privilege escalation</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 18</span>
+<span>score 0.615</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.4936" data-date="1797615931" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="new rust-based suomirat backdoor with worming capabilities deployed via clickfix attacks clickfix social engineering lures served on compromised wordpress sites and delivered via the kongtuke traffic distribution system (tds) are being used to deploy a new rust-based backdoor called suomirat. &quot;suomirat is delivered as a malicious loader dll that decrypts, decompresses, and manually maps an embedded rust agent into memory,&quot; elastic security labs researchers daniel stepanic and jia rust elastic backdoor the hacker news  high ">
+<div class="rank ">15</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" target="_blank" rel="noopener">New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks</a></h2>
+<div class="summary">ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. &quot;SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresse…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">rust</span><span class="kw">elastic</span><span class="kw">backdoor</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 18</span>
+<span>score 0.494</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2625" data-date="1797635601" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="terriajs server allows server-side request forgery through incomplete reserved ip filtering affected: terriajs-server. the `blacklistedaddresses` array does not include all reserved and special-purpose ipv4 and ipv6 ranges. this allows direct-ip ssrf to certain non-global address spaces. ### details the current blacklist includes common private ranges but omits several important blocks. #### missing ipv4 ranges * `0.0.0.0/8` * `100.64.0.0/10` (carrier-grade nat) * `192.0.0.0/24` * `192.0.2.0/24` (test-net-1) * `198.18.0.0/15` * `198.51.100.0/24` * `203.0.113.0/24` * `224.0.0.0/4` (multicast) * `240.0.0.0/4` (reserved) #### missing ipv6 ranges * `::/128` (unspecified) * `fe80::/10` (link-local) * `ff00::/ ssrf ghsa — npm cve-2026-34583 high ">
+<div class="rank ">16</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-r86g-382c-jjp2" target="_blank" rel="noopener">TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering</a></h2>
+<div class="summary">Affected: terriajs-server. The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. ### Details The current blacklist includes common private ranges but omits several …</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="cve">CVE-2026-34583</span><span class="kw">ssrf</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 18</span>
+<span>score 0.263</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2312" data-date="1797615585" data-sevrank="3" data-cvss="8.7" data-corrob="1" data-text="pretalx: stored cross-site scripting in organiser backend affected: pretalx. ## summary several stored cross-site scripting (xss) issues let one pretalx user execute javascript in the browser of another user viewing the organiser backend. they fall into two classes by who can attack: ### class a: submitter to organiser a proposal submitter (an unprivileged, self-registered speaker) was able to store html in a proposal that executes javascript in the browser of an organiser or reviewer who later viewed that proposal. the application&#x27;s `script-src &#x27;self&#x27;` content security policy was bypassed because submitters can also upload files (via the cfp *resources* field) that javascript xss ghsa — pip  high ">
+<div class="rank ">17</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-5948-5q78-cvg6" target="_blank" rel="noopener">pretalx: Stored Cross-Site Scripting in Organiser Backend</a></h2>
+<div class="summary">Affected: pretalx. ## Summary Several stored cross-site scripting (XSS) issues let one pretalx user execute JavaScript in the browser of another user viewing the organiser backend. They fall into two classes by who can attack: ### Class A: submitter to organiser A proposal submit…</div>
+<div class="kws"><span class="sev sev-high">high 8.7</span><span class="kw">javascript</span><span class="kw">xss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 18</span>
+<span>score 0.231</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="1.3903" data-date="1797484582" data-sevrank="4" data-cvss="9.5" data-corrob="2" data-text="fortinet fortiweb: fortinet fortiweb path traversal vulnerability fortinet fortiweb contains a path traversal vulnerability in the gui that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. fortinet cisa kev cve-2026-142383 critical the hacker news">
+<div class="rank ">18</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener">Fortinet FortiWeb: Fortinet FortiWeb Path Traversal Vulnerability</a></h2>
+<div class="summary">Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-142383</span><span class="kw">fortinet</span></div>
+<div class="also">also: <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html" target="_blank" rel="noopener" class="also-link cat-aggregator">The Hacker News</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 17</span>
+<span>score 1.390</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="1.0708" data-date="1797550497" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="node.js patches critical remote code execution vulnerability in json.parse() the emergency release addresses a v8 memory corruption flaw discovered through ai-assisted research, with exposure extending to routine json request processing. node v8 socket blog  critical ">
+<div class="rank ">19</div>
+<div class="body">
+<h2><a href="https://socket.dev/blog/nodejs-json-parse-rce?utm_medium=feed" target="_blank" rel="noopener">Node.js Patches Critical Remote Code Execution Vulnerability in JSON.parse()</a></h2>
+<div class="summary">The emergency release addresses a V8 memory corruption flaw discovered through AI-assisted research, with exposure extending to routine JSON request processing.</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">node</span><span class="kw">v8</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">Socket Blog</span>
+<span>Dec 17</span>
+<span>score 1.071</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.5282" data-date="1797536901" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="critical node.js 26 json.parse flaw could allow unauthenticated remote code execution a critical flaw in the json.parse() function built into node.js 26 lets a remote attacker who can send json to an application crash it, no login needed. one privately reported exploit, reproduced by the node.js project&#x27;s security team, went further and ran code on the server. the project disclosed the flaw yesterday and urges everyone on the 26 line to upgrade to version 26.15.1 and restart node exploit the hacker news  critical ">
+<div class="rank ">20</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html" target="_blank" rel="noopener">Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution</a></h2>
+<div class="summary">A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. One privately reported exploit, reproduced by the Node.js project&#x27;s security team, went further and ran code on the server. The…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">node</span><span class="kw">exploit</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 17</span>
+<span>score 0.528</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.5272" data-date="1797491655" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="drupal warns of actively exploited critical json:api flaw that can expose restricted data attackers are exploiting a critical vulnerability in drupal&#x27;s core json:api module that can expose restricted site data, the drupal security team said yesterday. the module gives applications a web interface to site content, and only sites with it installed are affected. fixed versions were released yesterday for the three supported branches and, as an exception, for drupal 10, which reached actively exploited the hacker news  critical ">
+<div class="rank ">21</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" target="_blank" rel="noopener">Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data</a></h2>
+<div class="summary">Attackers are exploiting a critical vulnerability in Drupal&#x27;s core JSON:API module that can expose restricted site data, the Drupal security team said yesterday. The module gives applications a web interface to site content, and only sites with it installed are affected. Fixed ve…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">actively exploited</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 17</span>
+<span>score 0.527</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.3781" data-date="1797549465" data-sevrank="4" data-cvss="9.8" data-corrob="2" data-text="node.js: v8&#x27;s json parser has a use-after-free affected: node. a use-after-free in the json parser of v8, the javascript engine bundled with node.js, lets malformed input corrupt process memory. when json.parse() rejects certain deeply nested, malformed documents, the iterative parser in jsonparser::parsejsonvalue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level handlescopes are closed out of order and a handle block that is still in use is released and later reused. the call throws a syntaxerror as expected, and catching it does not help, but the process keeps running with corrupted memory. a remo node javascript v8 ghsa — npm cve-2026-143945 critical ox security">
+<div class="rank ">22</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-x786-6gw9-p85p" target="_blank" rel="noopener">Node.js: V8&#x27;s JSON parser has a use-after-free</a></h2>
+<div class="summary">Affected: node. A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns e…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.8</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-143945</span><span class="kw">node</span><span class="kw">javascript</span><span class="kw">v8</span></div>
+<div class="also">also: <a href="https://www.ox.security/blog/cve-2026-143945-node-js-json-parse-rce/" target="_blank" rel="noopener" class="also-link cat-research">OX Security</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 17</span>
+<span>score 0.378</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.2896" data-date="1797496588" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="hackers exploit critical barracuda flaw to hijack email security gateways and erase logs attackers have exploited a critical flaw in barracuda email security gateway (esg) appliances to gain root access, install persistent malicious files, and remove log entries, barracuda said yesterday. the appliances filter an organization&#x27;s email. the company has released a patch and said it has &quot;identified exploitation activity affecting a limited number of esg appliances.&quot; the flaw, tracked barracuda exploit the hacker news  critical ">
+<div class="rank ">23</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank" rel="noopener">Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs</a></h2>
+<div class="summary">Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to gain root access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an organization&#x27;s email. The company has released a patch…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">barracuda</span><span class="kw">exploit</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 17</span>
+<span>score 0.290</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2883" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="lantronix inc. eds5000 view csaf summary successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. the following versions of lantronix inc. eds5000 are affected: eds5000 device server firmware &amp;lt;2.3.0.1r1 (cve-2026-147700) cvss vendor equipment v3 7.4 lantronix inc. eds5000 device server firmware 1 vulnerability improper link resolution before file access (&#x27;link following&#x27;) background critical infrastructure sectors: communications, critical manufacturing, information technology co cve- cvss cisa advisories cve-2026-147700 critical ">
+<div class="rank ">24</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05" target="_blank" rel="noopener">Lantronix Inc. EDS5000</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS500…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-147700</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.288</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2488" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="tenda technology co. hg15 view csaf summary successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. the following versions of tenda technology co. hg15 are affected: tenda hg15 ax1500 wi-fi voip xpon ont &amp;lt;=4.0.0-260302 (cve-2026-134905, cve-2026-146410) cvss vendor equipment v3 9.8 tenda technology co. tenda hg15 ax1500 wi-fi voip xpon ont 2 vulnerabilities use of hard-coded credentials, hidden functionality background critical infrastructure sectors: communications, information technology firewall cve- cvss cisa advisories cve-2026-134905 cve-2026-146410 critical ">
+<div class="rank ">25</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07" target="_blank" rel="noopener">Tenda Technology Co. HG15</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Technology Co. HG15 are affected: Tenda HG15 …</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-134905</span><span class="cve">CVE-2026-146410</span><span class="kw">firewall</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.249</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2219" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="lpd-max lpd-503 view csaf summary successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device&#x27;s network and modbus configuration. the following versions of lpd-max lpd-503 are affected: lpd-503 vers:all/* (cve-2026-123793) cvss vendor equipment v3 9.8 lpd-max lpd-503 1 vulnerability exposed dangerous method or function background critical infrastructure sectors: critical manufacturing, chemical countries/areas deployed: worldwide company headquarters location: australia vulnerabilities cve-2026-123793 an unauthenticated attacker can fully view and modify cve- cvss cisa advisories cve-2026-123793 critical ">
+<div class="rank ">26</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04" target="_blank" rel="noopener">LPD-MAX LPD-503</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device&#x27;s network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:all/* (CVE-2026-123793) CVSS Vendor Equip…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-123793</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.222</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2144" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="crebri technologies erp view csaf summary successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. the following versions of crebri technologies erp are affected: erp vers:all/* (cve-2026-147536) cvss vendor equipment v3 9.8 crebri technologies erp 1 vulnerability weak password recovery mechanism for forgotten password background critical infrastructure sectors: critical manufacturing countries/areas deployed: worldwide company headquarters location: india vulnerabilities cve-2026-147536 in all versions of crebri erp, an unauthenticated attacker can access the  cve- cvss cisa advisories cve-2026-147536 critical ">
+<div class="rank ">27</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01" target="_blank" rel="noopener">Crebri Technologies ERP</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Crebri Technologies ER…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-147536</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.214</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2089" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="tozed kangwei zlt x300 5g cpe router view csaf summary successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. the following versions of tozed kangwei zlt x300 5g cpe router are affected: zlt x300 / x300a 5g cpe router &amp;lt;=v7.0.0.0 (cve-2026-147761) cvss vendor equipment v3 8.8 tozed kangwei zlt x300 / x300a 5g cpe router 1 vulnerability improper neutralization of special elements used in an os command (&#x27;os command injection&#x27;) background critical infrastructure sectors: communications, critical manufacturing countries/areas deployed: worldwide comp cve- cvss cisa advisories cve-2026-147761 critical ">
+<div class="rank ">28</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08" target="_blank" rel="noopener">Tozed Kangwei ZLT X300 5G CPE Router</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Router &amp;lt;=V7.0.0.0 (C…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-147761</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.209</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2089" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="netis systems mw5360 view csaf summary successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. the following versions of netis systems mw5360 are affected: mw5360 router &amp;lt;=v1.0.1.7563 (cve-2026-144285) cvss vendor equipment v3 10 netis systems mw5360 router 1 vulnerability hidden functionality background critical infrastructure sectors: commercial facilities, information technology countries/areas deployed: worldwide company headquarters location: china vulnerabilities cve-2026-14 cve- cvss cisa advisories cve-2026-144285 critical ">
+<div class="rank ">29</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06" target="_blank" rel="noopener">Netis Systems MW5360</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Route…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-144285</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.209</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2089" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="oxford instruments imaris viewer view csaf summary successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. the following versions of oxford instruments imaris viewer are affected: imaris viewer &amp;lt;=11.01 (cve-2026-155310, cve-2026-155311) cvss vendor equipment v3 7.8 oxford instruments imaris viewer 2 vulnerabilities access of uninitialized pointer, out-of-bounds read background critical infrastructure sectors: healthcare and public health countries/areas deployed: worldwide company headquarters location: united kingdom vulnerabilities expand all + cve-20 cve- cvss cisa advisories cve-2026-155310 cve-2026-155311 critical ">
+<div class="rank ">30</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02" target="_blank" rel="noopener">Oxford Instruments Imaris Viewer</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer &amp;lt;=11.01 (CVE-2026-155310, CVE-2026-155311) CV…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-155310</span><span class="cve">CVE-2026-155311</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.209</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1801" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="offis dcmtk view csaf summary successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. the following versions of offis dcmtk are affected: toolkit &amp;lt;3.6.9, &amp;lt;3.7.1 (cve-2026-125131, cve-2026-44031, cve-2026-125131, cve-2026-44031) cvss vendor equipment v3 7.5 offis dcmtk toolkit 2 vulnerabilities out-of-bounds read, allocation of resources without limits or throttling background critical infrastructure sectors: healthcare and public health countries/areas deployed: worldwide company headquarters location: germany vulnerab cve- cvss cisa advisories cve-2026-125131 cve-2026-44031 critical ">
+<div class="rank ">31</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01" target="_blank" rel="noopener">OFFIS DCMTK</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit &amp;lt;3.6.9, &amp;lt;3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-125131</span><span class="cve">CVE-2026-44031</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.180</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.1716" data-date="1797519300" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="php patches 5 critical flaws, including decades-old command execution bugs in its apache module the php development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. two of the five have been part of php&#x27;s apache module since 2003 and 2005, according to the advisories published today. where a server&#x27;s setup allows it, each of the two lets an attacker without an account crash a worker process, and command execution has been php the hacker news  critical ">
+<div class="rank ">32</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener">PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module</a></h2>
+<div class="summary">The PHP development team has fixed 15 security flaws across all supported versions of the language, five of them rated critical. Two of the five have been part of PHP&#x27;s Apache module since 2003 and 2005, according to the advisories published today. Where a server&#x27;s setup allows i…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">php</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 17</span>
+<span>score 0.172</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1560" data-date="1797508800" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="inductive automation ignition view csaf summary successful exploitation of this vulnerability may allow modification of database records within the datasource account&#x27;s permissions. the following versions of inductive automation ignition are affected: ignition gateway &amp;gt;=8.3.0|&amp;lt;=8.3.10, 8.1 (cve-2026-146833) cvss vendor equipment v3 6.5 inductive automation ignition gateway 1 vulnerability incorrect authorization background critical infrastructure sectors: critical manufacturing, energy, information technology countries/areas deployed: worldwide company headquarters location: united states vulnerabilities cve-2026-146 cve- cvss cisa advisories cve-2026-146833 critical ">
+<div class="rank ">33</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03" target="_blank" rel="noopener">Inductive Automation Ignition</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account&#x27;s permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway &amp;gt;=8.3.0|&amp;lt;=8.3.10, 8.1 (CVE-2026-146…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-146833</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 17</span>
+<span>score 0.156</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.1432" data-date="1797525505" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="php fixes two critical rce flaws in apache mod_php the php development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on apache web servers. [...] php rce bleepingcomputer  critical ">
+<div class="rank ">34</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/" target="_blank" rel="noopener">PHP fixes two critical RCE flaws in Apache mod_php</a></h2>
+<div class="summary">The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">php</span><span class="kw">rce</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 17</span>
+<span>score 0.143</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.1337" data-date="1797497255" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="to me, my php admins! get ready for a critical security release coming december 17 the maintainer of the php programming language issued an advisory on wednesday announcing an upcoming critical security release. the security release, per the php foundation, is scheduled for december 17, 2026, between 2:00 and 2:30 p.m. utc. update: php patches 15 security flaws, including 5 critical rces — two of which have gone unfixed for over 20 years. &quot;these releases are part of php&#x27;s php the hacker news  critical ">
+<div class="rank ">35</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html" target="_blank" rel="noopener">To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17</a></h2>
+<div class="summary">The maintainer of the PHP programming language issued an advisory on Wednesday announcing an upcoming critical security release. The security release, per the PHP Foundation, is scheduled for December 17, 2026, between 2:00 and 2:30 p.m. UTC. UPDATE: PHP patches 15 security flaws…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">php</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 17</span>
+<span>score 0.134</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="high" data-overflow="true" data-score="0.7854" data-date="1797545481" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="pyghost: malicious pypi packages backdoor pyhost cloud for a telegram bot pushing illegal content threat actors uploaded thirteen releases under five project names to pypi over two days. the packages abuse the build backend setting in pyproject.toml to run malicious code at install time, targeting the pyhost cloud platform. stolen data is exfiltrated to a remote telegram bot. overview edit (december 18, 2026): a new wave of nine packages, [&amp;#8230;] the post pyghost: malicious pypi packages backdoor pyhost cloud for a telegram bot pushing illegal content appeared first on ox security . pypi backdoor ox security  high ">
+<div class="rank ">36</div>
+<div class="body">
+<h2><a href="https://www.ox.security/blog/pyghost-malicious-pypi-packages-backdoor-pyhost-cloud-for-a-telegram-bot-pushing-illegal-content/" target="_blank" rel="noopener">PyGhost: Malicious PyPI Packages Backdoor PyHost Cloud for a Telegram Bot Pushing Illegal Content</a></h2>
+<div class="summary">Threat actors uploaded thirteen releases under five project names to PyPI over two days. The packages abuse the build backend setting in pyproject.toml to run malicious code at install time, targeting the PyHost Cloud platform. Stolen data is exfiltrated to a remote Telegram bot.…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">pypi</span><span class="kw">backdoor</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">OX Security</span>
+<span>Dec 17</span>
+<span>score 0.785</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.6610" data-date="1797518959" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="ai agents at fortune 500 firms download researcher-planted packages in supply chain experiment cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into fortune 500 companies through their artificial intelligence (ai) agents without the need for compromising a single repository, modifying agent instructions, or requiring human interaction. at the heart of the attack lie ai agent skills, supply chain the hacker news  high ">
+<div class="rank ">37</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment</a></h2>
+<div class="summary">Cybersecurity researchers have disclosed details of a new software supply chain attack vector that enables attackers to potentially deliver malicious code into Fortune 500 companies through their artificial intelligence (AI) agents without the need for compromising a single repos…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">supply chain</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 17</span>
+<span>score 0.661</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.2057" data-date="1797546217" data-sevrank="3" data-cvss="0.0" data-corrob="1" data-text="basercms admin api sql injection via unvalidated query conditions affected: baserproject/basercms. ## affected versions - basercms 5.2.x (confirmed on latest 5.2.x branch as of 2026-05) - likely affects all 5.x versions ## vulnerability description `uploaderfilesservice::createadminindexconditions()` accepts a raw `conditions` array from user-supplied query parameters and passes it directly to cakephp&#x27;s `query::where()` without any allowlist validation or escaping. **endpoint:** `get /baser/api/admin/bc-uploader/uploader_files/index.json` ### vulnerable code path **file:** `plugins/bc-uploader/src/service/uploaderfilesservice.php` ```php // line 100–103: user-controlled conditions ex php sql injection ghsa — composer cve-2026-59872 high ">
+<div class="rank ">38</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-w8m6-r35w-9xrq" target="_blank" rel="noopener">baserCMS Admin API SQL injection via unvalidated query conditions</a></h2>
+<div class="summary">Affected: baserproject/basercms. ## Affected versions - baserCMS 5.2.x (confirmed on latest 5.2.x branch as of 2026-05) - Likely affects all 5.x versions ## Vulnerability Description `UploaderFilesService::createAdminIndexConditions()` accepts a raw `conditions` array from user-s…</div>
+<div class="kws"><span class="sev sev-high">high</span><span class="cve">CVE-2026-59872</span><span class="kw">php</span><span class="kw">sql injection</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — composer</span>
+<span>Dec 17</span>
+<span>score 0.206</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.1443" data-date="1797528757" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="germany sends android device alerts to keenadu malware victims germany&#x27;s federal office for information security (bsi) has sinkholed the keenadu android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...] backdoor bleepingcomputer  high ">
+<div class="rank ">39</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/" target="_blank" rel="noopener">Germany sends Android device alerts to Keenadu malware victims</a></h2>
+<div class="summary">Germany&#x27;s Federal Office for Information Security (BSI) has sinkholed the Keenadu Android backdoor communications and is using the malware itself to display pop-up warnings to users with infected devices. [...]</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">backdoor</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 17</span>
+<span>score 0.144</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="2.2145" data-date="1797446943" data-sevrank="4" data-cvss="9.5" data-corrob="2" data-text="cisco secure firewall adaptive security appliance (asa) software and secure firewall threat defense (ftd) software: cisco secure firewall adaptive security appliance (asa) software and secure firewall threat defense (ftd) software heap-based buffer overflow vulnerability cisco secure firewall asa software and secure firewall ftd software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. cisco asa firewall cisa kev cve-2026-131524 critical the hacker news">
+<div class="rank ">40</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener">Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software: Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability</a></h2>
+<div class="summary">Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. Required action: Apply mitigations in accordance with vendo…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-131524</span><span class="kw">cisco</span><span class="kw">asa</span><span class="kw">firewall</span></div>
+<div class="also">also: <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank" rel="noopener" class="also-link cat-aggregator">The Hacker News</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 2.215</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.6158" data-date="1797379200" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="veeam service provider console: veeam service provider console authentication bypass using an alternate path or channel vulnerability veeam service provider console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. authentication bypass cisa kev cve-2026-58073 critical ">
+<div class="rank ">41</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener">Veeam Service Provider Console: Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</a></h2>
+<div class="summary">Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials. Required action: Apply mitigations in accordance with…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-58073</span><span class="kw">authentication bypass</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.616</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.5075" data-date="1797422400" data-sevrank="4" data-cvss="9.0" data-corrob="4" data-text="apple multiple products: apple multiple products out-of-bounds write vulnerability apple ios, ipados, macos, tvos, and watchos contain an out-of-bounds write vulnerability in the gpu drivers component that may allow an application to disclose kernel memory. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. kernel macos apple cisa kev cve-2022-0342 cve-2022-26771 cve-2022-32793 cve-2023-45648 cve-2024-25608 cve-2024-3157 critical cisa kev cisa kev cisa advisories">
+<div class="rank ">42</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-32793" target="_blank" rel="noopener">Apple Multiple Products: Apple Multiple Products Out-of-Bounds Write Vulnerability</a></h2>
+<div class="summary">Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="corrob">×4 reports</span><span class="cve">CVE-2022-0342</span><span class="cve">CVE-2022-26771</span><span class="cve">CVE-2022-32793</span><span class="kw">kernel</span><span class="kw">macos</span><span class="kw">apple</span></div>
+<div class="also">also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-0342" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener" class="also-link cat-government">CISA Advisories</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.507</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.4847" data-date="1797400008" data-sevrank="4" data-cvss="9.5" data-corrob="4" data-text="onlyoffice workspace: onlyoffice workspace insufficient verification of data authenticity vulnerability onlyoffice workspace contains an insufficient verification of data authenticity vulnerability in linux deployments running on mono. the affected authentication page does not validate the integrity of viewstate data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the onlyoffice service account. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. linux cisa kev cve-2026-123903 cve-2026-142119 critical cisa kev cisa advisories the hacker news">
+<div class="rank ">43</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119" target="_blank" rel="noopener">ONLYOFFICE Workspace: ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability</a></h2>
+<div class="summary">ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×4 reports</span><span class="cve">CVE-2026-123903</span><span class="cve">CVE-2026-142119</span><span class="kw">linux</span></div>
+<div class="also">also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener" class="also-link cat-government">CISA KEV</a>, <a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener" class="also-link cat-government">CISA Advisories</a>, <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener" class="also-link cat-aggregator">The Hacker News</a></div>
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.485</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.4804" data-date="1797379200" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="f5 big-ip: f5 big-ip incorrect use of privileged apis vulnerability f5 big-ip contains an incorrect use of privileged apis vulnerability in icontrol rest that could allow a highly privileged, authenticated attacker with at least the manager role to create configuration objects that run arbitrary commands. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. f5 cisa kev cve-2026-41225 critical ">
+<div class="rank ">44</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41225" target="_blank" rel="noopener">F5 BIG-IP: F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability</a></h2>
+<div class="summary">F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands. Required action: Apply mitigations in acc…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-41225</span><span class="kw">f5</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.480</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="critical" data-overflow="true" data-score="0.4254" data-date="1797423042" data-sevrank="4" data-cvss="9.5" data-corrob="2" data-text="vite cve-2026-140097: dev server flaw lets attackers run code and steal developer credentials vite 6.4.6, 7.3.8 and 8.x releases fix a dev server flaw that attackers are using to run code and steal ai coding tool and cloud credentials. see what we reproduced in our lab, why the rolldown version decides exposure on vite 8, and how to find, fix and hunt for it. cve- stepsecurity cve-2026-140097 critical ox security">
+<div class="rank ">45</div>
+<div class="body">
+<h2><a href="https://www.stepsecurity.io/blog/vite-cve-2026-140097-dev-server-rce" target="_blank" rel="noopener">Vite CVE-2026-140097: Dev Server Flaw Lets Attackers Run Code and Steal Developer Credentials</a></h2>
+<div class="summary">Vite 6.4.6, 7.3.8 and 8.x releases fix a dev server flaw that attackers are using to run code and steal AI coding tool and cloud credentials. See what we reproduced in our lab, why the Rolldown version decides exposure on Vite 8, and how to find, fix and hunt for it.</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-140097</span><span class="kw">cve-</span></div>
+<div class="also">also: <a href="https://www.ox.security/blog/cve-2026-140097-critical-vite-dev-server-flaw-exploited-to-steal-developer-credentials/" target="_blank" rel="noopener" class="also-link cat-research">OX Security</a></div>
+</div>
+<div class="right">
+<span class="src cat-research">StepSecurity</span>
+<span>Dec 16</span>
+<span>score 0.425</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.2879" data-date="1797420274" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="gitlab patches critical exiftool flaw that could enable code execution via crafted images gitlab has released security updates for community edition (ce) and enterprise edition (ee) to address a critical flaw in the image::exiftool library that could be exploited to execute arbitrary perl code. the vulnerability, tracked as cve-2026-151084, affects image::exiftool versions from 13.20 before 13.68 for perl. &quot;this release addresses the security issue cve-2026-151084, a vulnerability gitlab cve- the hacker news cve-2026-151084 critical ">
+<div class="rank ">46</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" target="_blank" rel="noopener">GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images</a></h2>
+<div class="summary">GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code. The vulnerability, tracked as CVE-2026-151084, affects Image::ExifTool ver…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-151084</span><span class="kw">gitlab</span><span class="kw">cve-</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 16</span>
+<span>score 0.288</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2391" data-date="1797379200" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="microsoft windows: microsoft windows out-of-bounds read vulnerability microsoft windows contains an out-of-bounds read vulnerability in http.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted http requests. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. windows cisa kev cve-2026-145705 critical ">
+<div class="rank ">47</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener">Microsoft Windows: Microsoft Windows Out-of-bounds Read Vulnerability</a></h2>
+<div class="summary">Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance …</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-145705</span><span class="kw">windows</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.239</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="critical" data-overflow="true" data-score="0.2349" data-date="1797457675" data-sevrank="4" data-cvss="0.0" data-corrob="1" data-text="monailabel: path traversal in datastore upload endpoints allows arbitrary file write affected: monailabel. originally reported by @aws-sec-vdp at https://github.com/project-monai/monai/security/advisories/ghsa-cxx7-378q-5622 solved here (https://github.com/project-monai/monailabel/pull/1915) and re-reported to generate cve in the correct repository. ### impact the `put /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image id without validation. `localdatastore.add_image()` appends the file extension to this id, joins it onto the datastore image directory, and writes the uploaded file to the resulting path with `shutil.copy()`. because the resolv github aws ghsa — pip cve-2026-133968 critical ">
+<div class="rank ">48</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-qc22-rmgc-vg94" target="_blank" rel="noopener">MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write</a></h2>
+<div class="summary">Affected: monailabel. Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622 Solved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. ### Impact Th…</div>
+<div class="kws"><span class="sev sev-critical">critical</span><span class="cve">CVE-2026-133968</span><span class="kw">github</span><span class="kw">aws</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — pip</span>
+<span>Dec 16</span>
+<span>score 0.235</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2117" data-date="1797379200" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="grafana grafana: grafana cross-site scripting and open redirect vulnerability grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary javascript execution in the user’s browser. if the grafana image renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. javascript grafana cisa kev cve-2025-4123 critical ">
+<div class="rank ">49</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4123" target="_blank" rel="noopener">Grafana Grafana: Grafana Cross-Site Scripting and Open Redirect Vulnerability</a></h2>
+<div class="summary">Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2025-4123</span><span class="kw">javascript</span><span class="kw">grafana</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.212</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1550" data-date="1797379200" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="liferay portal and dxp: liferay portal and dxp cross-site scripting vulnerability liferay portal and liferay dxp contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject javascript into a blog entry’s cover image caption. the script could execute in a user’s browser. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. javascript cisa kev cve-2025-4576 critical ">
+<div class="rank ">50</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4576" target="_blank" rel="noopener">Liferay Portal and DXP: Liferay Portal and DXP Cross-Site Scripting Vulnerability</a></h2>
+<div class="summary">Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser. Required ac…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2025-4576</span><span class="kw">javascript</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.155</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1487" data-date="1797379200" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="adodb adodb: adodb sql injection vulnerability adodb contains an sql injection vulnerability that could allow an attacker to execute arbitrary sql statements when an application connects to a postgresql database and passes user-supplied data to the affected pg_insert_id() method. required action: apply mitigations in accordance with vendor instructions, ensuring compliance with cisa’s bod 26-04 prioritizing security updates based on risk (see url in notes) guidance and cisa’s “forensics triage requirements” (see url in notes). follow applicable bod 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to bod 26-04 patching guidelines. postgresql sql injection cisa kev cve-2025-46337 critical ">
+<div class="rank ">51</div>
+<div class="body">
+<h2><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-46337" target="_blank" rel="noopener">ADOdb ADOdb: ADOdb SQL Injection Vulnerability</a></h2>
+<div class="summary">ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method. Required action: Apply mitigations in accordan…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2025-46337</span><span class="kw">postgresql</span><span class="kw">sql injection</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA KEV</span>
+<span>Dec 16</span>
+<span>score 0.149</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.2030" data-date="1797425648" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="two redis engineers&#x27; github accounts hijacked in attack targeting linux package-signing key an attacker used two redis engineers&#x27; github accounts on monday to push secret-dumping workflows to nine of redis&#x27;s code repositories, according to two security firms. redis confirmed the attack on december 16. two of those workflows reached for the part of redis&#x27;s build system that holds the key used to sign its linux software packages. the attacker did obtain secrets. in a statement github linux redis the hacker news  high ">
+<div class="rank ">52</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" target="_blank" rel="noopener">Two Redis Engineers&#x27; GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key</a></h2>
+<div class="summary">An attacker used two Redis engineers&#x27; GitHub accounts on Monday to push secret-dumping workflows to nine of Redis&#x27;s code repositories, according to two security firms. Redis confirmed the attack on December 16. Two of those workflows reached for the part of Redis&#x27;s build system t…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">github</span><span class="kw">linux</span><span class="kw">redis</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 16</span>
+<span>score 0.203</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.1975" data-date="1797434171" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="new pendlock rust backdoor runs only on attacker-approved computers to evade detection cybersecurity researchers have disclosed details of a new rust backdoor called pendlock that executes only on machines the operator has approved. the backdoor, according to bitdefender, has been detected in two intrusions at a u.k. and an italian organization. the malware was first detected in october 2026. &quot;the stager fingerprints the host and waits as the server holds it in &#x27;pending,&#x27; and rust backdoor the hacker news  high ">
+<div class="rank ">53</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html" target="_blank" rel="noopener">New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection</a></h2>
+<div class="summary">Cybersecurity researchers have disclosed details of a new Rust backdoor called Pendlock that executes only on machines the operator has approved. The backdoor, according to Bitdefender, has been detected in two intrusions at a U.K. and an Italian organization. The malware was fir…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">rust</span><span class="kw">backdoor</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 16</span>
+<span>score 0.198</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.1858" data-date="1797440455" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="germany sends security alerts to keenadu-infected android devices using the backdoor itself germany&#x27;s federal office for information security (bsi) has begun displaying a warning on the screens of android devices infected with keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. the agency said it sends commands to the malware itself, over connections it has rerouted to its own servers, and the malware draws the warning on the backdoor the hacker news  high ">
+<div class="rank ">54</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html" target="_blank" rel="noopener">Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself</a></h2>
+<div class="summary">Germany&#x27;s Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets. The agency said it sends commands to t…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">backdoor</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 16</span>
+<span>score 0.186</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.3532" data-date="1797338100" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="suspected ai agent exploits critical citrix netscaler flaw, steals configs in six-hour attack an agentic threat actor is exploiting a newly patched critical security flaw impacting citrix netscaler service virtual machine (svm), according to defused cyber. the vulnerability in question is cve-2026-141110 (cvss score: 9.4), which allows an unauthenticated attacker to bypass authentication controls and access restricted resources on the appliance. successful exploitation of the flaw cve- cvss the hacker news cve-2026-141110 critical ">
+<div class="rank ">55</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack</a></h2>
+<div class="summary">An agentic threat actor is exploiting a newly patched critical security flaw impacting Citrix NetScaler Service Virtual Machine (SVM), according to Defused Cyber. The vulnerability in question is CVE-2026-141110 (CVSS score: 9.4), which allows an unauthenticated attacker to bypas…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-141110</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 15</span>
+<span>score 0.353</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.2450" data-date="1797336000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="siemens private mendix platform view csaf summary on november 17, 2026, the openjdk project released security updates addressing a critical vulnerability in the hardware-accelerated base64 decoder in the openjdk hotspot jvm, commonly referred to as &quot;java4shell&quot; (tracked as cve-2026-114938). the vulnerability is a heap-based out-of-bounds write that could allow a remote, unauthenticated attacker to cause memory corruption and potentially execute arbitrary code. the following versions of siemens private mendix platform are affected: private mendix platform v1.24 vers:intdot/&amp;lt;2.8.2 (cve-2026-114938) private mendix platform v jvm cve- cisa advisories cve-2026-114938 critical ">
+<div class="rank ">56</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09" target="_blank" rel="noopener">Siemens Private Mendix Platform</a></h2>
+<div class="summary">View CSAF Summary On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as &quot;Java4Shell&quot; (tracked as CVE-2026-114938). The vulnerability is…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-114938</span><span class="kw">jvm</span><span class="kw">cve-</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.245</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1911" data-date="1797336000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="schneider electric modicon, pacdrive, ecostruxure microgrid, battery energy storage system view csaf summary schneider electric is aware of a critical vulnerability cve-2026-127148, part of the plc2shell research project, affecting the codesys control runtime and affecting multiple schneider electric products. failure to apply mitigations provided below may risk unauthenticated remote code execution which could result in disruption of normal system operations and compromise of the affected systems. schneider electric has identified potentially affected products and is providing remediation and mitigation guidance to help customers reduce their exposure. the following versions of sch cve- cisa advisories cve-2026-127148 critical ">
+<div class="rank ">57</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04" target="_blank" rel="noopener">Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System</a></h2>
+<div class="summary">View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided below may risk unauth…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-127148</span><span class="kw">cve-</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.191</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1905" data-date="1797336000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="advance care ip nurse call system view csaf summary successful exploitation of this vulnerability could allow an unauthenticated remote attacker to modify the device settings. the following versions of advance care ip nurse call system are affected: ip nurse call system (web management interface) vers:all/* (cve-2026-146700) cvss vendor equipment v3 5.3 advance care ip nurse call system (web management interface) 1 vulnerability missing authorization background critical infrastructure sectors: healthcare and public health countries/areas deployed: australia, new zealand, singapore, and canada company headquarters location: aus cve- cvss cisa advisories cve-2026-146700 critical ">
+<div class="rank ">58</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01" target="_blank" rel="noopener">Advance Care IP Nurse Call System</a></h2>
+<div class="summary">View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated remote attacker to modify the device settings. The following versions of Advance Care IP Nurse Call System are affected: IP Nurse Call System (web management interface) vers:all/* (CVE-…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-146700</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.190</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="critical" data-overflow="true" data-score="0.1770" data-date="1797318000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="threat bulletin: additional nemesiis detection signals reversinglabs’ threat research team uncovered two near-identical obfuscated powershell droppers associated with the critical asp.net flaw nemesiis, and offer up-to-date guidance for defenders. .net reversinglabs  critical ">
+<div class="rank ">59</div>
+<div class="body">
+<h2><a href="https://www.reversinglabs.com/blog/threat-bulletin-additional-nemesiis-detection-signals" target="_blank" rel="noopener">Threat Bulletin: Additional NemesIIS Detection Signals</a></h2>
+<div class="summary">ReversingLabs’ Threat Research Team uncovered two near-identical obfuscated PowerShell droppers associated with the critical ASP.NET flaw NemesIIS, and offer up-to-date guidance for defenders.</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">.net</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">ReversingLabs</span>
+<span>Dec 15</span>
+<span>score 0.177</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1178" data-date="1797336000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="siemens sicam fcm configurator view csaf summary sicam fcm configurator contains a directory path traversal vulnerability that allows an attacker to overwrite local files, which can lead to arbitrary code execution. siemens is preparing fixes and recommends mitigations for products where fixes are not or not yet available. the following versions of siemens sicam fcm configurator are affected: sicam fcm configurator vers:all/* (cve-2026-121879) cvss vendor equipment v3 9.8 siemens sicam fcm configurator 1 vulnerability relative path traversal background critical infrastructure sectors: critical manufacturing, energy countrie cve- cvss cisa advisories cve-2026-121879 critical ">
+<div class="rank ">60</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12" target="_blank" rel="noopener">Siemens SICAM FCM Configurator</a></h2>
+<div class="summary">View CSAF Summary SICAM FCM Configurator contains a Directory Path Traversal Vulnerability that allows an attacker to overwrite local files, which can lead to arbitrary code execution. Siemens is preparing fixes and recommends mitigations for products where fixes are not or not y…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-121879</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.118</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="critical" data-overflow="true" data-score="0.1168" data-date="1797326850" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="self-spreading worm exploits critical asp.net rce flaw to infect microsoft iis servers cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical microsoft asp.net flaw to breach vulnerable servers. the worm, according to eset, exploits cve-2026-142748 (cvss score: 9.8), also known as nemesiis, which allows unauthenticated remote code execution. &quot;named nemesiis autohunt by its authors, the worm is designed to discover, .net rce breach cve- cvss the hacker news cve-2026-142748 critical ">
+<div class="rank ">61</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers</a></h2>
+<div class="summary">Cybersecurity researchers have disclosed details of a self-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers. The worm, according to ESET, exploits CVE-2026-142748 (CVSS score: 9.8), also known as NemesIIS, which allows un…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="cve">CVE-2026-142748</span><span class="kw">.net</span><span class="kw">rce</span><span class="kw">breach</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 15</span>
+<span>score 0.117</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1130" data-date="1797336000" data-sevrank="4" data-cvss="9.0" data-corrob="1" data-text="siemens tecnomatix plant simulation view csaf summary siemens tecnomatix plant simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the spp format. if a user is tricked into opening a malicious file, this could cause the application to crash or lead to arbitrary code execution. siemens has released new versions for the affected products and recommends to update to the latest versions. the following versions of siemens tecnomatix plant simulation are affected: tecnomatix plant simulation v2504 vers:intdot/&amp;lt;2504.0021 (cve-2026-121004, cve-2026-121005) tecnomatix plant  cve- cisa advisories cve-2026-121004 cve-2026-121005 critical ">
+<div class="rank ">62</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16" target="_blank" rel="noopener">Siemens Tecnomatix Plant Simulation</a></h2>
+<div class="summary">View CSAF Summary Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause the application to crash or lead to arb…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.0</span><span class="cve">CVE-2026-121004</span><span class="cve">CVE-2026-121005</span><span class="kw">cve-</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.113</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="critical" data-overflow="true" data-score="0.1048" data-date="1797336000" data-sevrank="4" data-cvss="9.5" data-corrob="1" data-text="schneider electric google brotli decoder view csaf summary schneider electric is aware of a critical vulnerability, commonly referred to as node2shell, brotli2shell, http2shell, or broccoli2shell, affecting the google brotli decompression library. this vulnerability impacts several third-party software components, including node.js and microsoft .net, used in schneider electric products. successful exploitation of this vulnerability could allow an unauthenticated attacker to cause a denial of service, disclose sensitive information, or potentially execute arbitrary code. this could result in disruption of normal system operations, re node .net cisa advisories  critical ">
+<div class="rank ">63</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03" target="_blank" rel="noopener">Schneider Electric Google Brotli Decoder</a></h2>
+<div class="summary">View CSAF Summary Schneider Electric is aware of a critical vulnerability, commonly referred to as Node2Shell, Brotli2Shell, HTTP2Shell, or Broccoli2Shell, affecting the Google Brotli decompression library. This vulnerability impacts several third-party software components, inclu…</div>
+<div class="kws"><span class="sev sev-critical">critical 9.5</span><span class="kw">node</span><span class="kw">.net</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.105</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.8572" data-date="1797340228" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="bex supply chain attack exfiltrates cloud and kubernetes credentials through public github actions logs malicious commits in ai-native deployment platform bex bypass secret masking to exfiltrate credentials through public github actions logs. github github actions supply chain kubernetes socket blog  high ">
+<div class="rank ">64</div>
+<div class="body">
+<h2><a href="https://socket.dev/blog/bex-compromise?utm_medium=feed" target="_blank" rel="noopener">Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs</a></h2>
+<div class="summary">Malicious commits in AI-native deployment platform Bex bypass secret masking to exfiltrate credentials through public GitHub Actions logs.</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">github</span><span class="kw">github actions</span><span class="kw">supply chain</span><span class="kw">kubernetes</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">Socket Blog</span>
+<span>Dec 15</span>
+<span>score 0.857</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="high" data-overflow="true" data-score="0.5454" data-date="1797351763" data-sevrank="3" data-cvss="8.5" data-corrob="1" data-text="bex supply chain attack dumps production secrets into public github actions logs cybersecurity researchers have identified a software supply chain attack targeting the &quot;bex-co/bex&quot; repository to exfiltrate secrets through github actions build logs. the malicious commits made to the repository &quot;plant credential-harvesting hooks in four continuous integration (ci) scripts and patch the repository&#x27;s own log redactor to let the stolen data through — converting its public github github github actions supply chain credential the hacker news  high ">
+<div class="rank ">65</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html" target="_blank" rel="noopener">Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs</a></h2>
+<div class="summary">Cybersecurity researchers have identified a software supply chain attack targeting the &quot;bex-co/bex&quot; repository to exfiltrate secrets through GitHub Actions build logs. The malicious commits made to the repository &quot;plant credential-harvesting hooks in four continuous integration (…</div>
+<div class="kws"><span class="sev sev-high">high 8.5</span><span class="kw">github</span><span class="kw">github actions</span><span class="kw">supply chain</span><span class="kw">credential</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 15</span>
+<span>score 0.545</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.4439" data-date="1797352233" data-sevrank="3" data-cvss="8.6" data-corrob="1" data-text="network-ai: apsadapter fail-open signature verification enables privilege escalation affected: network-ai. ### summary `apsadapter` in `network-ai` initialises with a `verificationmode` of `&#x27;local&#x27;` by default. when no custom `verifysignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. an unauthenticated network attacker can submit a forged aps delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `shell_exec` permission-grant token from `authguardian`. this constitutes a com token privilege escalation ghsa — npm  high ">
+<div class="rank ">66</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-3jf7-33vc-hgf4" target="_blank" rel="noopener">network-ai: APSAdapter fail-open signature verification enables privilege escalation</a></h2>
+<div class="summary">Affected: network-ai. ### Summary `APSAdapter` in `network-ai` initialises with a `verificationMode` of `&#x27;local&#x27;` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string**…</div>
+<div class="kws"><span class="sev sev-high">high 8.6</span><span class="kw">token</span><span class="kw">privilege escalation</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 15</span>
+<span>score 0.444</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.1997" data-date="1797369156" data-sevrank="3" data-cvss="7.8" data-corrob="1" data-text="coder vs code extension allowed workspace settings to trigger command execution affected: coder.coder-remote. ### impact the coder extension for vs code allowed workspace and folder settings to override security-sensitive coder settings. a malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headercommand` or `coder.tlscertrefreshcommand`, which the extension later executed as shell commands. other affected settings could redirect the coder cli binary or download source, inject cli or ssh flags, replace tls material, disable tls verification, or change identity and credential-storage behavior. an attacker needs to convince a victim with the coder ext credential tls ssh ghsa — npm cve-2026-69154 high ">
+<div class="rank ">67</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-9q2g-22gh-hmgg" target="_blank" rel="noopener">Coder VS Code extension allowed workspace settings to trigger command execution</a></h2>
+<div class="summary">Affected: coder.coder-remote. ### Impact The Coder extension for VS Code allowed workspace and folder settings to override security-sensitive Coder settings. A malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headerCommand` or…</div>
+<div class="kws"><span class="sev sev-high">high 7.8</span><span class="cve">CVE-2026-69154</span><span class="kw">credential</span><span class="kw">tls</span><span class="kw">ssh</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 15</span>
+<span>score 0.200</span>
+</div></div>
+<div class="item" data-cat="government" data-sev="high" data-overflow="true" data-score="0.1732" data-date="1797336000" data-sevrank="3" data-cvss="8.0" data-corrob="1" data-text="siemens scalance lpe9403 and lpe9423 view csaf summary scalance lpe9403 and lpe9423 with firmware ≤ v5.0 contain memory corruption vulnerabilities. this could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. siemens recommends mitigations for products where fixes are not or not yet available. the following versions of siemens scalance lpe9403 and lpe9423 are affected: scalance lpe9403 (6gk5998-3gs00-2ac2) vers:all/* (cve-2026-101197, cve-2026-101198) scalance lpe9423 (6gk5998-3gs10-2ac2) vers:all/* (cve-2026-101197, cve-2026-101198) cvss vendor equipment v3 7.1 siemens scalanc cve- cvss cisa advisories cve-2026-101197 cve-2026-101198 high ">
+<div class="rank ">68</div>
+<div class="body">
+<h2><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10" target="_blank" rel="noopener">Siemens SCALANCE LPE9403 and LPE9423</a></h2>
+<div class="summary">View CSAF Summary SCALANCE LPE9403 and LPE9423 with Firmware ≤ V5.0 contain memory corruption vulnerabilities. This could allow an unauthenticated attacker with adjacent network access to cause a denial-of-service condition. Siemens recommends mitigations for products where fixes…</div>
+<div class="kws"><span class="sev sev-high">high 8.0</span><span class="cve">CVE-2026-101197</span><span class="cve">CVE-2026-101198</span><span class="kw">cve-</span><span class="kw">cvss</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-government">CISA Advisories</span>
+<span>Dec 15</span>
+<span>score 0.173</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.0968" data-date="1797271520" data-sevrank="3" data-cvss="7.5" data-corrob="1" data-text="parse-nested-form-data vulnerable to denial of service via large array indices affected: parse-nested-form-data. ### impact a single form field with a large array index in its name, such as `a[100000000]`, blocks the javascript event loop while `parseformdata` runs. the time grows with the index: about 1.4 s for `a[10000000]`, about 14 s for `a[100000000]`, and minutes for `a[4294967294]`. the field name is about 15 bytes, and several such fields add up. any server that parses untrusted `formdata` with this library (for example a remix or react router action) can be made unresponsive by one unauthenticated request. all builds (cjs, esm, umd) are affected. also fixed in the same release: 200 000 ordere javascript ghsa — npm cve-2026-150447 high ">
+<div class="rank ">69</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-27g4-8gfp-mm2j" target="_blank" rel="noopener">parse-nested-form-data vulnerable to denial of service via large array indices</a></h2>
+<div class="summary">Affected: parse-nested-form-data. ### Impact A single form field with a large array index in its name, such as `a[100000000]`, blocks the JavaScript event loop while `parseFormData` runs. The time grows with the index: about 1.4 s for `a[10000000]`, about 14 s for `a[100000000]`,…</div>
+<div class="kws"><span class="sev sev-high">high 7.5</span><span class="cve">CVE-2026-150447</span><span class="kw">javascript</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 14</span>
+<span>score 0.097</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="high" data-overflow="true" data-score="0.0739" data-date="1797286043" data-sevrank="3" data-cvss="0.0" data-corrob="1" data-text="tedious: infinite loop in outgoingmessagestream via envchange packet_size affected: tedious. ### summary the client accepts a server-sent envchange packet_size value without validating it. `outgoingmessagestream._write()` computes the payload length as `packetsize - 8`. with a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never shrink the buffer and the `while` loop never ends; it runs synchronously, blocking the node.js event loop while pushing packets and growing the heap. negative values make the length negative, which also keeps the loop condition true. ### details - `src/token/env-change-token-parser.ts:85-86`: the server-sent packet_size value is `parsei node token ghsa — npm cve-2026-150442 high ">
+<div class="rank ">70</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-2mw9-3rwf-qwcg" target="_blank" rel="noopener">tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE</a></h2>
+<div class="summary">Affected: tedious. ### Summary The client accepts a server-sent ENVCHANGE PACKET_SIZE value without validating it. `OutgoingMessageStream._write()` computes the payload length as `packetSize - 8`. With a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never sh…</div>
+<div class="kws"><span class="sev sev-high">high</span><span class="cve">CVE-2026-150442</span><span class="kw">node</span><span class="kw">token</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 14</span>
+<span>score 0.074</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.0070" data-date="1797663424" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="five fake meta muse apps on apple&#x27;s app store hijack facebook accounts despite 2fa meta is introducing a new optional feature called interests to its muse artificial intelligence (ai) agent that lets it share users&#x27; interests and shopping preferences with facebook and instagram. &quot;this will help personalise your experience and show you better content, including more relevant ads and shopping recommendations,&quot; the social media giant said. the company has described interests as apple the hacker news   ">
+<div class="rank ">71</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" rel="noopener">Five Fake Meta Muse Apps on Apple&#x27;s App Store Hijack Facebook Accounts Despite 2FA</a></h2>
+<div class="summary">Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users&#x27; interests and shopping preferences with Facebook and Instagram. &quot;This will help personalise your experience and show you better content, including …</div>
+<div class="kws"><span class="kw">apple</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 19</span>
+<span>score 0.007</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.3869" data-date="1797605666" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="vlad kachur show: the race to secure ai-powered software development socket founder and ceo feross aboukhadijeh joins vlad kachur to discuss why attackers get a head start with ai, how coding agents are changing software supply chain security, and what it takes to keep a growing startup moving fast. supply chain socket blog   ">
+<div class="rank ">72</div>
+<div class="body">
+<h2><a href="https://socket.dev/blog/vlad-kachur-securing-ai-development?utm_medium=feed" target="_blank" rel="noopener">Vlad Kachur Show: The Race to Secure AI-Powered Software Development</a></h2>
+<div class="summary">Socket founder and CEO Feross Aboukhadijeh joins Vlad Kachur to discuss why attackers get a head start with AI, how coding agents are changing software supply chain security, and what it takes to keep a growing startup moving fast.</div>
+<div class="kws"><span class="kw">supply chain</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">Socket Blog</span>
+<span>Dec 18</span>
+<span>score 0.387</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="" data-overflow="true" data-score="0.3218" data-date="1797609974" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="one actor, four pypi accounts: fourteen crypto wallet-themed packages steal credentials one actor used four pypi accounts to publish fourteen wallet-themed packages that steal credentials and wallet files on import, and from version 1.0.1 on every python start overview ox security researchers identified fourteen pypi packages published between 13:12 and 13:48 utc on december 18, 2026, under four maintainer accounts: garudadev, tnguyen92, lantran03 and huyledev. each [&amp;#8230;] the post one actor, four pypi accounts: fourteen crypto wallet-themed packages steal credentials appeared first on ox security . pypi python ox security   ">
+<div class="rank ">73</div>
+<div class="body">
+<h2><a href="https://www.ox.security/blog/one-actor-four-pypi-accounts-fourteen-wallet-themed-packages-steal-credentials-on-import/" target="_blank" rel="noopener">One Actor, Four PyPI Accounts: Fourteen Crypto Wallet-Themed Packages Steal Credentials</a></h2>
+<div class="summary">One actor used four PyPI accounts to publish fourteen wallet-themed packages that steal credentials and wallet files on import, and from version 1.0.1 on every Python start Overview OX Security researchers identified fourteen PyPI packages published between 13:12 and 13:48 UTC on…</div>
+<div class="kws"><span class="kw">pypi</span><span class="kw">python</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">OX Security</span>
+<span>Dec 18</span>
+<span>score 0.322</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.3047" data-date="1797623691" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="side-channel attack could leak 1password vault data to any site a vulnerability in the 1password browser extension, in its default configuration, could leak email addresses, users&#x27; names, and credit card data to any website users visit with their password vault is unlocked. [...] 1password bleepingcomputer   ">
+<div class="rank ">74</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/" target="_blank" rel="noopener">Side-channel attack could leak 1Password vault data to any site</a></h2>
+<div class="summary">A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users&#x27; names, and credit card data to any website users visit with their password vault is unlocked. [...]</div>
+<div class="kws"><span class="kw">1password</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 18</span>
+<span>score 0.305</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.3012" data-date="1797573898" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="1password hack began with a fake job interview and led to customer account data theft an attacker used a stolen developer token to push unreviewed code to one of 1password&#x27;s production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday. the company found no evidence that encrypted vaults or the keys that protect them were accessed or downloaded. the company disclosed the theft on token 1password the hacker news   ">
+<div class="rank ">75</div>
+<div class="body">
+<h2><a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html" target="_blank" rel="noopener">1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft</a></h2>
+<div class="summary">An attacker used a stolen developer token to push unreviewed code to one of 1Password&#x27;s production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday. The company found no evidence…</div>
+<div class="kws"><span class="kw">token</span><span class="kw">1password</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">The Hacker News</span>
+<span>Dec 18</span>
+<span>score 0.301</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.3002" data-date="1797633687" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="quest diagnostics breach exposes health data of 2.45 million patients clinical laboratory giant quest diagnostics has confirmed that a data breach disclosed in october has exposed the personal and medical information of approximately 2.45 million individuals. [...] breach bleepingcomputer   ">
+<div class="rank ">76</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/" target="_blank" rel="noopener">Quest Diagnostics breach exposes health data of 2.45 million patients</a></h2>
+<div class="summary">Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]</div>
+<div class="kws"><span class="kw">breach</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 18</span>
+<span>score 0.300</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="" data-overflow="true" data-score="0.2777" data-date="1797636425" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="add 3 trojanized baileys-family npm packages (#1984) add 3 trojanized baileys-family npm packages (#1984) signed-off-by: wormsign &amp;lt;w0rmsign@proton.me&amp;gt; co-authored-by: caleb brown &amp;lt;calebbrown@google.com&amp;gt; npm openssf malicious packages   ">
+<div class="rank ">77</div>
+<div class="body">
+<h2><a href="https://github.com/ossf/malicious-packages/commit/3b51e7aa36eb9387cdb96f51af73bbade46cd21a" target="_blank" rel="noopener">Add 3 trojanized Baileys-family npm packages (#1984)</a></h2>
+<div class="summary">Add 3 trojanized Baileys-family npm packages (#1984) Signed-off-by: wormsign &amp;lt;w0rmsign@proton.me&amp;gt; Co-authored-by: Caleb Brown &amp;lt;calebbrown@google.com&amp;gt;</div>
+<div class="kws"><span class="kw">npm</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-advisory">OpenSSF Malicious Packages</span>
+<span>Dec 18</span>
+<span>score 0.278</span>
+</div></div>
+<div class="item" data-cat="advisory" data-sev="medium" data-overflow="true" data-score="0.2558" data-date="1797636064" data-sevrank="2" data-cvss="0.0" data-corrob="2" data-text="cross-site scripting in vaadin icon via an svg loaded through the src property affected: com.vaadin:vaadin, com.vaadin:vaadin, com.vaadin:vaadin, com.vaadin:vaadin, com.vaadin:vaadin. cross-site scripting in vaadin icon. &lt;vaadin-icon src&gt; fetches an svg and renders its markup with lit unsafesvg without sanitization, so svg event-handler attributes execute script in the application origin when the application binds src to attacker-influenced data. flow svgicon (src constructors, setsrc) reaches the same sink. full advisory and mitigation: https://vaadin.com/security/cve-2026-136173 cve- ghsa — npm cve-2026-136173 cve-2026-91860 medium ghsa — npm">
+<div class="rank ">78</div>
+<div class="body">
+<h2><a href="https://github.com/advisories/GHSA-4j9p-q6f9-vmwg" target="_blank" rel="noopener">Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property</a></h2>
+<div class="summary">Affected: com.vaadin:vaadin, com.vaadin:vaadin, com.vaadin:vaadin, com.vaadin:vaadin, com.vaadin:vaadin. Cross-site scripting in Vaadin Icon. &lt;vaadin-icon src&gt; fetches an SVG and renders its markup with Lit unsafeSVG without sanitization, so SVG event-handler attributes execute s…</div>
+<div class="kws"><span class="sev sev-medium">medium</span><span class="corrob">×2 reports</span><span class="cve">CVE-2026-136173</span><span class="cve">CVE-2026-91860</span><span class="kw">cve-</span></div>
+<div class="also">also: <a href="https://github.com/advisories/GHSA-gwfx-7pfc-xg68" target="_blank" rel="noopener" class="also-link cat-advisory">GHSA — npm</a></div>
+</div>
+<div class="right">
+<span class="src cat-advisory">GHSA — npm</span>
+<span>Dec 18</span>
+<span>score 0.256</span>
+</div></div>
+<div class="item" data-cat="aggregator" data-sev="" data-overflow="true" data-score="0.2509" data-date="1797589240" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="deloitte data breach exposed info of nearly 390,000 employees deloitte, one of the world&#x27;s largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a september hack. [...] breach bleepingcomputer   ">
+<div class="rank ">79</div>
+<div class="body">
+<h2><a href="https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/" target="_blank" rel="noopener">Deloitte data breach exposed info of nearly 390,000 employees</a></h2>
+<div class="summary">Deloitte, one of the world&#x27;s largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]</div>
+<div class="kws"><span class="kw">breach</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-aggregator">BleepingComputer</span>
+<span>Dec 18</span>
+<span>score 0.251</span>
+</div></div>
+<div class="item" data-cat="research" data-sev="" data-overflow="true" data-score="0.2273" data-date="1797576001" data-sevrank="0" data-cvss="0.0" data-corrob="1" data-text="redis ci compromise: secret-dumping workflows pushed from two engineer accounts 27 workflows pushed to nine redis repos on dec 14, 26 of them secret-dumping. two added a job in an unprotected environment that signs packages.redis.io. redis stepsecurity   ">
+<div class="rank ">80</div>
+<div class="body">
+<h2><a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline" target="_blank" rel="noopener">Redis CI Compromise: Secret-Dumping Workflows Pushed From Two Engineer Accounts</a></h2>
+<div class="summary">27 workflows pushed to nine Redis repos on Dec 14, 26 of them secret-dumping. Two added a job in an unprotected environment that signs packages.redis.io.</div>
+<div class="kws"><span class="kw">redis</span></div>
+
+</div>
+<div class="right">
+<span class="src cat-research">StepSecurity</span>
+<span>Dec 18</span>
+<span>score 0.227</span>
+</div></div></div>
+<button class="show-more" id="show-more">show more <span class="show-more-count" id="show-more-count"></span></button>
+<div class="empty" id="empty" style="display:none">no matches</div>
+<footer><span>feedrank.security</span><span><a href="feedrank.xml">atom</a> · <a href="feedrank.json">json</a> · <a href="feedrank.md">md</a></span></footer>
+</div>
+<script>
+const items=Array.from(document.querySelectorAll('.item')),search=document.getElementById('search'),chips=document.querySelectorAll('.chip'),empty=document.getElementById('empty');
+const itemsContainer=document.getElementById('items'),showMore=document.getElementById('show-more'),showMoreCount=document.getElementById('show-more-count');
+const sortButtons=document.querySelectorAll('.sort');
+const TOTAL=items.length,INITIAL=10,STEP=20;
+let activeCat='all',activeSev=null,reveal=INITIAL;
+let sortKey='trending',sortDir='desc';
+
+// Sort direction defaults — what makes intuitive sense when picking each key
+const DEFAULT_DIR={trending:'desc',date:'desc',sevrank:'desc',corrob:'desc'};
+
+function isFiltering(){
+  return search.value.trim()!==''||activeCat!=='all'||activeSev!==null;
+}
+
+function applySort(){
+  // The `trending` and `sevrank` chips handle their own tiebreak chains
+  // below; `date` and `corrob` fall into the generic numeric branch.
+  const numeric={date:1,corrob:1};
+  const sorted=[...items].sort((a,b)=>{
+    let cmp;
+    if(sortKey==='trending'){
+      // 4-key sort mirroring server rank(): tier (crit/high vs rest), day,
+      // is-critical, score. data-date = freshest cluster-member date.
+      const at=parseFloat(a.dataset.sevrank||0)>=3?1:0;
+      const bt=parseFloat(b.dataset.sevrank||0)>=3?1:0;
+      cmp=at-bt;
+      if(cmp===0){
+        const ad=Math.floor(parseFloat(a.dataset.date||0)/86400);
+        const bd=Math.floor(parseFloat(b.dataset.date||0)/86400);
+        cmp=ad-bd;
+      }
+      if(cmp===0){
+        const ac=parseFloat(a.dataset.sevrank||0)===4?1:0;
+        const bc=parseFloat(b.dataset.sevrank||0)===4?1:0;
+        cmp=ac-bc;
+      }
+      if(cmp===0) cmp=parseFloat(a.dataset.score||0)-parseFloat(b.dataset.score||0);
+    }else if(sortKey==='sevrank'){
+      // Severity-primary, CVSS tiebreak so CVSS 10 critical items appear
+      // above CVSS 9.0 critical items within the same severity bucket.
+      cmp=parseFloat(a.dataset.sevrank||0)-parseFloat(b.dataset.sevrank||0);
+      if(cmp===0) cmp=parseFloat(a.dataset.cvss||0)-parseFloat(b.dataset.cvss||0);
+    }else if(numeric[sortKey]){
+      cmp=parseFloat(a.dataset[sortKey]||0)-parseFloat(b.dataset[sortKey]||0);
+    }
+    // Final tiebreak: score desc — keeps ordering predictable
+    if(cmp===0){
+      const as=parseFloat(a.dataset.score||0),bs=parseFloat(b.dataset.score||0);
+      cmp=as-bs;
+    }
+    return sortDir==='asc'?cmp:-cmp;
+  });
+  // Reorder DOM
+  const frag=document.createDocumentFragment();
+  sorted.forEach(it=>frag.appendChild(it));
+  itemsContainer.appendChild(frag);
+  itemsContainer.dataset.sortKey=sortKey;
+  // Update arrow indicators
+  sortButtons.forEach(b=>{
+    const a=b.querySelector('.arrow');
+    if(b.dataset.sort===sortKey){
+      b.classList.add('active');
+      a.textContent=sortDir==='asc'?'↑':'↓';
+    }else{
+      b.classList.remove('active');
+      a.textContent='';
+    }
+  });
+}
+
+function apply(){
+  const q=search.value.trim();let regex=null,plain=q.toLowerCase();
+  if(q.startsWith('/')&&q.endsWith('/')&&q.length>2){try{regex=new RegExp(q.slice(1,-1),'i');plain='';}catch(e){}}
+  let visible=0;
+  items.forEach(it=>{
+    const cat=it.dataset.cat,sev=it.dataset.sev,text=it.dataset.text;
+    let show=(activeCat==='all'||cat===activeCat);
+    if(show&&activeSev==='critical')show=sev==='critical';
+    if(show&&activeSev==='high')show=(sev==='critical'||sev==='high');
+    if(show&&q)show=regex?regex.test(text):text.includes(plain);
+    it.classList.toggle('hidden',!show);if(show)visible++;
+  });
+  empty.style.display=visible===0?'block':'none';
+  updateOverflow();
+}
+
+function updateOverflow(){
+  // When filtering OR when sorted by something other than the default feed,
+  // show all (overflow gating only makes sense for the default view).
+  if(isFiltering()||sortKey!=='trending'){
+    itemsContainer.classList.remove('collapsed');
+    showMore.style.display='none';
+    renumber();
+    return;
+  }
+  // In default-feed view, mark items past the reveal threshold as overflow.
+  // Walk current DOM order so the threshold respects the active sort.
+  let r=0;
+  Array.from(itemsContainer.children).forEach(it=>{
+    r++;
+    it.dataset.overflow=(r>reveal)?'true':'false';
+  });
+  if(reveal>=TOTAL){
+    itemsContainer.classList.remove('collapsed');
+    showMore.style.display='none';
+  }else{
+    itemsContainer.classList.add('collapsed');
+    showMore.style.display='block';
+    showMoreCount.textContent='('+(TOTAL-reveal)+' more)';
+  }
+  renumber();
+}
+
+function renumber(){
+  // Rewrite rank text to match each item's current visible position so the
+  // numbering stays consistent across sort changes and filter toggles.
+  // Skip items hidden by filter or by collapsed-overflow.
+  const collapsed=itemsContainer.classList.contains('collapsed');
+  let r=0;
+  Array.from(itemsContainer.children).forEach(it=>{
+    if(it.classList.contains('hidden')) return;
+    if(collapsed&&it.dataset.overflow==='true') return;
+    r++;
+    const el=it.querySelector('.rank');
+    if(!el) return;
+    el.textContent=r<10?('0'+r):String(r);
+    el.classList.remove('rank-1','rank-2','rank-3');
+    if(r<=3) el.classList.add('rank-'+r);
+  });
+}
+
+showMore.addEventListener('click',()=>{
+  reveal=Math.min(reveal+STEP,TOTAL);
+  updateOverflow();
+});
+
+sortButtons.forEach(b=>b.addEventListener('click',()=>{
+  const key=b.dataset.sort;
+  if(key===sortKey){
+    // Toggle direction
+    sortDir=sortDir==='asc'?'desc':'asc';
+  }else{
+    sortKey=key;
+    sortDir=DEFAULT_DIR[key]||'desc';
+  }
+  applySort();
+  updateOverflow();
+}));
+
+search.addEventListener('input',apply);
+chips.forEach(c=>c.addEventListener('click',()=>{
+  if(c.dataset.cat){chips.forEach(x=>{if(x.dataset.cat)x.classList.remove('active')});c.classList.add('active');activeCat=c.dataset.cat;}
+  else if(c.dataset.sev){if(c.classList.contains('active')){c.classList.remove('active');activeSev=null;}else{chips.forEach(x=>{if(x.dataset.sev)x.classList.remove('active')});c.classList.add('active');activeSev=c.dataset.sev;}}
+  apply();
+}));
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}
+  else if(e.key==='Escape'){
+    search.value='';activeCat='all';activeSev=null;
+    chips.forEach(x=>{x.classList.remove('active');if(x.dataset.cat==='all')x.classList.add('active');});
+    sortKey='trending';sortDir='desc';reveal=INITIAL;
+    applySort();apply();search.blur();
+  }
+});
+
+// Initial state
+itemsContainer.dataset.sortKey='trending';
+updateOverflow();
+</script>
+</body></html>
